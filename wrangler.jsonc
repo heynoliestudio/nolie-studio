@@ -1,0 +1,11 @@
+{
+    "name": "nolie-studio",
+    "main": "worker.js",
+    "compatibility_date": "2026-12-17",
+    "keep_vars": true,
+    "assets": {
+        "directory": "./dist",
+        "binding": "ASSETS",
+        "run_worker_first": ["/api/*"]
+    }
+}
