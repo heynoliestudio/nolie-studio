@@ -1192,109 +1192,45 @@
         document.querySelector('#service').value = a.dataset.service
     }));
     const form = document.querySelector('#contactForm');
-const result = document.querySelector('#result');
-const brief = document.querySelector('#brief');
-const status = document.querySelector('#status');
-const submit = form.querySelector('button[type="submit"]');
-const notice = form.querySelector('small');
 
-submit.textContent = 'Enviar consulta';
-notice.textContent = 'Utilizaremos tus datos para responder a tu consulta.';
-notice.setAttribute('role', 'status');
-
-document.querySelector('#copy').remove();
-document.querySelector('#mail').remove();
-
-const edit = document.querySelector('#edit');
-edit.textContent = 'Enviar otra consulta';
-
-const captcha = document.createElement('div');
-form.insertBefore(captcha, submit);
-
-let widgetId;
-
-window.onNolieTurnstileLoad = function () {
-    widgetId = turnstile.render(captcha, {
-        sitekey: '0x4AAAAAAHBZrHzlShV65TE_',
-        action: 'contact',
-        theme: 'light'
-    });
-};
-
-const captchaScript = document.createElement('script');
-
-captchaScript.src =
-    'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onNolieTurnstileLoad&render=explicit';
-
-captchaScript.async = true;
-document.head.appendChild(captchaScript);
+const feedback = document.createElement('p');
+feedback.setAttribute('role', 'status');
+feedback.style.marginTop = '16px';
+form.appendChild(feedback);
 
 form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    if (widgetId === undefined) {
-        notice.textContent = 'Esperá a que cargue la verificación.';
-        return;
-    }
+    const button = form.querySelector('button[type="submit"]') 
+        || form.querySelector('button');
 
-    const token = turnstile.getResponse(widgetId);
-
-    if (!token) {
-        notice.textContent = 'Completá la verificación de seguridad.';
-        return;
-    }
-
-    const data = Object.fromEntries(new FormData(form));
-    data.token = token;
-
-    submit.disabled = true;
-    submit.textContent = 'Enviando...';
+    button.disabled = true;
+    feedback.textContent = 'Enviando consulta...';
 
     try {
-        const response = await fetch('/api/contact', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(data)
-        });
+        const response = await fetch(
+            'https://formspree.io/f/xrpkrpwr',
+            {
+                method: 'POST',
+                body: new FormData(form),
+                headers: {
+                    'Accept': 'application/json'
+                }
+            }
+        );
 
-        const answer = await response.json();
+        if (!response.ok) throw new Error();
 
-        if (!response.ok || !answer.success) {
-            throw new Error('Error al enviar');
-        }
-
+        feedback.style.color = '#287548';
+        feedback.textContent = '¡Gracias por tu consulta! Nos pondremos en contacto con vos pronto.';
         form.reset();
-        form.hidden = true;
-        result.hidden = false;
 
-        result.querySelector('h3').textContent =
-            '¡Gracias por contactarnos!';
-
-        brief.textContent =
-            'Recibimos tu consulta correctamente.';
-
-        status.textContent = '';
-        edit.focus();
-
-    } catch {
-        notice.textContent =
-            'No pudimos enviar tu consulta. Intentá nuevamente.';
-
+    } catch (error) {
+        feedback.style.color = '#a83232';
+        feedback.textContent = 'No pudimos enviar tu consulta. Por favor, intentá nuevamente.';
     } finally {
-        submit.disabled = false;
-        submit.textContent = 'Enviar consulta';
-        turnstile.reset(widgetId);
+        button.disabled = false;
     }
-});
-
-edit.addEventListener('click', () => {
-    result.hidden = true;
-    form.hidden = false;
-    notice.textContent =
-        'Utilizaremos tus datos para responder a tu consulta.';
-    form.querySelector('input').focus();
 });
     </script>
 </body>
