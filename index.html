@@ -1,6 +1,142 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#38080e"><title>Diseño con intención · Nolié Studio</title><link rel="icon" type="image/png" href="assets/favicon.png"><link rel="stylesheet" href="assets/style.css"></head><body><a class="skip" href="#main">Saltar al contenido</a><header class="header"><div class="shell nav"><a class="brand" href="index.html" aria-label="Nolié Studio, inicio"><img src="assets/logo.png" alt="Nolié Studio"></a><button class="menu" aria-label="Menú" aria-expanded="false">☰</button><nav class="navlinks" aria-label="Navegación principal"><a href="index.html" aria-current="page">Inicio</a><a href="invitaciones.html">Invitaciones</a><a href="diseno-web.html">Diseño web</a><a href="estudio.html">Estudio</a><a class="button" href="contacto.html">Contacto</a></nav></div></header><main id="main">
-<section class="shell hero"><div class="hero-copy"><p class="eyebrow">Estudio creativo digital</p><h1>Diseño que <em>deja huella.</em></h1><p>Creamos invitaciones digitales y sitios web a medida. Dos formas de contar historias, con una misma mirada: el cuidado de cada detalle.</p><div class="actions"><a href="#servicios" class="button solid">Explorar servicios</a><a href="contacto.html" class="button">Hablemos</a></div></div><div class="hero-photo"><img src="assets/editorial.png" alt="Estudio creativo con una propuesta digital en un portátil sobre una mesa bordó"><div class="photo-caption"><span>Diseño, identidad y experiencia.</span><span>Nolié Studio</span></div></div></section>
-<section class="section line" id="servicios"><div class="shell"><div class="section-top"><div><p class="eyebrow">Qué hacemos</p><h2>Dos formas de <em>crear.</em></h2></div><p>Elegí el camino que mejor se adapte a lo que querés contar.</p></div><div class="services-grid"><article class="service-card"><a href="invitaciones.html" class="service-picture inv"><img src="assets/hero.png" alt="Invitación de boda con sello de lacre y cinta de seda" loading="lazy"></a><div class="service-copy"><h3>Invitaciones <em>digitales</em></h3><p>Casamientos, celebraciones y eventos. Una experiencia online personalizada que reúne todos los detalles de tu día.</p><a class="link" href="invitaciones.html">Ver colecciones</a></div></article><article class="service-card"><a href="diseno-web.html" class="service-picture web"><img src="assets/editorial.png" alt="Concepto editorial de diseño web" loading="lazy"></a><div class="service-copy"><h3>Diseño <em>web</em></h3><p>Sitios web para marcas, profesionales y proyectos que quieren una presencia digital auténtica, cuidada y funcional.</p><a class="link" href="diseno-web.html">Descubrir diseño web</a></div></article></div></div></section>
-<section class="section dark"><div class="shell feature"><div class="feature-image"><img src="assets/couple.png" alt="Pareja de novios en una fotografía editorial en blanco y negro" loading="lazy"><div class="invite"><p class="eyebrow">Nos casamos</p><h3>Clara <em>&</em> Tomás</h3><p>23 · OCT · 2027</p></div></div><div><p class="eyebrow">Nuestro trabajo</p><h2>Classic <em>Collection.</em></h2><p>Una invitación que se siente como una carta y funciona como un sitio web. Descubrí nuestra primera colección: atemporal, íntima y pensada para compartir.</p><a class="button" href="classic-collection/">Ver invitación de ejemplo</a></div></div></section>
-<section class="section"><div class="shell process"><div><p class="eyebrow">Cómo trabajamos</p><h2>De la idea al <em>detalle.</em></h2></div><div class="steps"><div class="step"><h3>Conversamos.</h3><p>Conocemos tu idea, las necesidades del proyecto y la identidad que querés transmitir.</p></div><div class="step"><h3>Diseñamos.</h3><p>Desarrollamos una propuesta visual y ajustamos juntos los detalles.</p></div><div class="step"><h3>Publicamos.</h3><p>Preparamos tu página para compartir, revisar y disfrutar desde cualquier pantalla.</p></div></div></div></section>
-<section class="section contact"><div class="shell contact-grid"><div><p class="eyebrow">Empecemos algo</p><h2>Tu próxima <em>idea.</em></h2><p>Contanos qué tenés en mente. Nos encantará conocer tu proyecto.</p></div><form class="form" id="contactForm" action="https://formspree.io/f/xrpkrpwr" method="POST"><input type="hidden" name="subject" value="Nueva consulta | Nolié Studio"><label>Nombre<input class="field" name="name" required autocomplete="name" placeholder="Tu nombre"></label><label>Email<input class="field" name="email" type="email" required autocomplete="email" placeholder="tu@email.com"></label><label>Servicio<select class="field" name="service" required><option value="">Elegí un servicio</option><option>Invitaciones digitales</option><option>Diseño web</option></select></label><label>Tu proyecto<textarea class="field" name="message" required placeholder="Contanos qué estás imaginando"></textarea></label><button class="button solid" type="submit">Enviar consulta</button><p class="form-note" id="feedback" role="status"></p></form></div></section></main><footer class="footer"><div class="shell"><a class="brand" href="index.html"><img src="assets/logo.png" alt="Nolié Studio"></a><p>Estudio creativo independiente · Diseño con intención.</p><a href="contacto.html">Hablemos de tu proyecto</a></div></footer><script src="assets/app.js"></script></body></html>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#38080e">
+    <title>Diseño con intención · Nolié Studio</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="stylesheet" href="assets/style.css">
+  </head>
+  <body>
+    <a class="skip" href="#main">Saltar al contenido</a>
+    <header class="header">
+      <div class="shell nav">
+        <a class="brand" href="index.html" aria-label="Nolié Studio, inicio"><img src="assets/logo.png" alt="Nolié Studio"></a>
+        <button class="menu" aria-label="Menú" aria-expanded="false">☰</button>
+        <nav class="navlinks" aria-label="Navegación principal">
+          <a href="index.html" aria-current="page">Inicio</a>
+          <a href="invitaciones.html">Invitaciones</a>
+          <a href="diseno-web.html">Diseño web</a>
+          <a href="estudio.html">Estudio</a>
+          <a class="button" href="contacto.html">Contacto</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="shell hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Estudio creativo digital</p>
+          <h1>Diseño que <em>deja huella.</em></h1>
+          <p>Creamos invitaciones digitales y sitios web a medida. Dos formas de contar historias, con una misma mirada: el cuidado de cada detalle.</p>
+          <div class="actions">
+            <a href="#servicios" class="button solid">Explorar servicios</a>
+            <a href="contacto.html" class="button">Hablemos</a>
+          </div>
+        </div>
+        <div class="hero-photo">
+          <img src="assets/editorial.png" alt="Estudio creativo con una propuesta digital en un portátil sobre una mesa bordó">
+          <div class="photo-caption">
+            <span>Diseño, identidad y experiencia.</span>
+            <span>Nolié Studio</span>
+          </div>
+        </div>
+      </section>
+      <section class="section line" id="servicios">
+        <div class="shell">
+          <div class="section-top">
+            <div>
+              <p class="eyebrow">Qué hacemos</p>
+              <h2>Dos formas de <em>crear.</em></h2>
+            </div>
+            <p>Elegí el camino que mejor se adapte a lo que querés contar.</p>
+          </div>
+          <div class="services-grid">
+            <article class="service-card">
+              <a href="invitaciones.html" class="service-picture inv"><img src="assets/hero.png" alt="Invitación de boda con sello de lacre y cinta de seda" loading="lazy"></a>
+              <div class="service-copy">
+                <h3>Invitaciones <em>digitales</em></h3>
+                <p>Casamientos, celebraciones y eventos. Una experiencia online personalizada que reúne todos los detalles de tu día.</p>
+                <a class="link" href="invitaciones.html">Ver colecciones</a>
+              </div>
+            </article>
+            <article class="service-card">
+              <a href="diseno-web.html" class="service-picture web"><img src="assets/editorial.png" alt="Concepto editorial de diseño web" loading="lazy"></a>
+              <div class="service-copy">
+                <h3>Diseño <em>web</em></h3>
+                <p>Sitios web para marcas, profesionales y proyectos que quieren una presencia digital auténtica, cuidada y funcional.</p>
+                <a class="link" href="diseno-web.html">Descubrir diseño web</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section dark">
+        <div class="shell feature">
+          <div class="feature-image">
+            <img src="assets/couple.png" alt="Pareja de novios en una fotografía editorial en blanco y negro" loading="lazy">
+            <div class="invite">
+              <p class="eyebrow">Nos casamos</p>
+              <h3>Clara <em>&</em> Tomás</h3>
+              <p>23 · OCT · 2027</p>
+            </div>
+          </div>
+          <div>
+            <p class="eyebrow">Nuestro trabajo</p>
+            <h2>Classic <em>Collection.</em></h2>
+            <p>Una invitación que se siente como una carta y funciona como un sitio web. Descubrí nuestra primera colección: atemporal, íntima y pensada para compartir.</p>
+            <a class="button" href="classic-collection/">Ver invitación de ejemplo</a>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="shell process">
+          <div>
+            <p class="eyebrow">Cómo trabajamos</p>
+            <h2>De la idea al <em>detalle.</em></h2>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <h3>Conversamos.</h3>
+              <p>Conocemos tu idea, las necesidades del proyecto y la identidad que querés transmitir.</p>
+            </div>
+            <div class="step">
+              <h3>Diseñamos.</h3>
+              <p>Desarrollamos una propuesta visual y ajustamos juntos los detalles.</p>
+            </div>
+            <div class="step">
+              <h3>Publicamos.</h3>
+              <p>Preparamos tu página para compartir, revisar y disfrutar desde cualquier pantalla.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section contact">
+        <div class="shell contact-grid">
+          <div>
+            <p class="eyebrow">Empecemos algo</p>
+            <h2>Tu próxima <em>idea.</em></h2>
+            <p>Contanos qué tenés en mente. Nos encantará conocer tu proyecto.</p>
+          </div>
+          <form class="form" id="contactForm" action="https://formspree.io/f/xrpkrpwr" method="POST">
+            <input type="hidden" name="subject" value="Nueva consulta | Nolié Studio">
+            <label>Nombre<input class="field" name="name" required autocomplete="name" placeholder="Tu nombre"></label>
+            <label>Email<input class="field" name="email" type="email" required autocomplete="email" placeholder="tu@email.com"></label>
+            <label>Servicio<select class="field" name="service" required><option value="">Elegí un servicio</option><option>Invitaciones digitales</option><option>Diseño web</option></select></label>
+            <label>Tu proyecto<textarea class="field" name="message" required placeholder="Contanos qué estás imaginando"></textarea></label>
+            <button class="button solid" type="submit">Enviar consulta</button>
+            <p class="form-note" id="feedback" role="status"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="shell">
+        <a class="brand" href="index.html"><img src="assets/logo.png" alt="Nolié Studio"></a>
+        <p>Estudio creativo independiente · Diseño con intención.</p>
+        <a href="contacto.html">Hablemos de tu proyecto</a>
+      </div>
+    </footer>
+    <script src="assets/app.js"></script>
+  </body>
+</html>
