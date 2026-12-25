@@ -1191,32 +1191,111 @@
     document.querySelectorAll('[data-service]').forEach(a => a.addEventListener('click', () => {
         document.querySelector('#service').value = a.dataset.service
     }));
-    const form = document.querySelector('#contactForm'),
-        result = document.querySelector('#result'),
-        brief = document.querySelector('#brief'),
-        status = document.querySelector('#status');
-    form.addEventListener('submit', e => {
-        e.preventDefault();
-        const d = new FormData(form);
-        brief.textContent = 'Hola Nolié Studio,\n\n' + d.get('message') + '\n\nServicio: ' + d.get('service') + '\nNombre: ' + d.get('name') + '\nEmail: ' + d.get('email');
-        document.querySelector('#mail').href = 'mailto:?subject=' + encodeURIComponent('Consulta para Nolié Studio — ' + d.get('service')) + '&body=' + encodeURIComponent(brief.textContent);
+    const form = document.querySelector('#contactForm');
+const result = document.querySelector('#result');
+const brief = document.querySelector('#brief');
+const status = document.querySelector('#status');
+const submit = form.querySelector('button[type="submit"]');
+const notice = form.querySelector('small');
+
+submit.textContent = 'Enviar consulta';
+notice.textContent = 'Utilizaremos tus datos para responder a tu consulta.';
+notice.setAttribute('role', 'status');
+
+document.querySelector('#copy').remove();
+document.querySelector('#mail').remove();
+
+const edit = document.querySelector('#edit');
+edit.textContent = 'Enviar otra consulta';
+
+const captcha = document.createElement('div');
+form.insertBefore(captcha, submit);
+
+let widgetId;
+
+window.onNolieTurnstileLoad = function () {
+    widgetId = turnstile.render(captcha, {
+        sitekey: '0x4AAAAAAHBZrHzlShV65TE_',
+        action: 'contact',
+        theme: 'light'
+    });
+};
+
+const captchaScript = document.createElement('script');
+
+captchaScript.src =
+    'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onNolieTurnstileLoad&render=explicit';
+
+captchaScript.async = true;
+document.head.appendChild(captchaScript);
+
+form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    if (widgetId === undefined) {
+        notice.textContent = 'Esperá a que cargue la verificación.';
+        return;
+    }
+
+    const token = turnstile.getResponse(widgetId);
+
+    if (!token) {
+        notice.textContent = 'Completá la verificación de seguridad.';
+        return;
+    }
+
+    const data = Object.fromEntries(new FormData(form));
+    data.token = token;
+
+    submit.disabled = true;
+    submit.textContent = 'Enviando...';
+
+    try {
+        const response = await fetch('/api/contact', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+        });
+
+        const answer = await response.json();
+
+        if (!response.ok || !answer.success) {
+            throw new Error('Error al enviar');
+        }
+
+        form.reset();
         form.hidden = true;
         result.hidden = false;
-        result.querySelector('button').focus()
-    });
-    document.querySelector('#copy').addEventListener('click', async () => {
-        try {
-            await navigator.clipboard.writeText(brief.textContent);
-            status.textContent = 'Consulta copiada. Podés pegarla en tu mensaje.'
-        } catch {
-            status.textContent = 'No se pudo copiar automáticamente. Seleccioná el texto de arriba y copialo.'
-        }
-    });
-    document.querySelector('#edit').addEventListener('click', () => {
-        result.hidden = true;
-        form.hidden = false;
-        form.querySelector('input').focus()
-    });
+
+        result.querySelector('h3').textContent =
+            '¡Gracias por contactarnos!';
+
+        brief.textContent =
+            'Recibimos tu consulta correctamente.';
+
+        status.textContent = '';
+        edit.focus();
+
+    } catch {
+        notice.textContent =
+            'No pudimos enviar tu consulta. Intentá nuevamente.';
+
+    } finally {
+        submit.disabled = false;
+        submit.textContent = 'Enviar consulta';
+        turnstile.reset(widgetId);
+    }
+});
+
+edit.addEventListener('click', () => {
+    result.hidden = true;
+    form.hidden = false;
+    notice.textContent =
+        'Utilizaremos tus datos para responder a tu consulta.';
+    form.querySelector('input').focus();
+});
     </script>
 </body>
 </html>
