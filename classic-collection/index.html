@@ -16,6 +16,26 @@ dialog{background:transparent;border:0;max-width:100%;padding:15px;overflow:visi
 @media(max-width:850px){.hero{min-height:0;max-height:none;grid-template-columns:1fr}.hero-copy{padding:66px 20px 58px}.hero-visual{min-height:0;height:390px}.names{font-size:115px}.story{gap:40px}.venue{grid-template-columns:1fr}.venue-image{min-height:350px;height:350px}.venue-text{margin:15px;min-height:310px}.timeline{gap:0 30px}.rsvp-grid{gap:45px}.nav-links{gap:18px}.section h2{font-size:65px}}
 @media(max-width:600px){html{scroll-padding-top:65px}.demo-bar{font-size:9px;padding:10px 16px;letter-spacing:.07em}.nav{padding:10px 20px;min-height:62px}.monogram{font-size:35px}.menu{display:block}.nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);flex-direction:column;align-items:stretch;gap:0;padding:12px 25px 22px;border-bottom:1px solid var(--hair)}.nav-links.open{display:flex}.nav-links a{padding:13px 0;border-bottom:1px solid #d8c9b5}.hero-copy{padding:54px 25px 40px}.hero-copy:before{inset:13px}.hero-copy:after{inset:18px}.names{font-size:100px;margin:25px 0 22px}.hero-location{margin-bottom:22px}.hero-visual{height:320px}.hero-caption{right:12px;bottom:12px;font-size:10px}.section{padding:65px 0}.story,.details-grid,.rsvp-grid{grid-template-columns:1fr;gap:38px}.portrait{max-width:290px}.story-copy{text-align:center}.section h2{font-size:64px}.section .intro{font-size:22px}.countdown{padding:36px 15px 40px}.digits{gap:12px}.digits strong{font-size:47px}.digits b{font-size:26px}.digits span{font-size:10px}.venue-image{height:280px;min-height:0}.venue-text{padding:32px 24px;min-height:0}.venue-text h2{font-size:61px}.timeline{grid-template-columns:1fr}.event{grid-template-columns:70px 1fr;padding:15px 0}.event h3{font-size:26px}.agenda h2{margin-bottom:32px}.details{padding:55px 0}.rsvp{padding:65px 0}.rsvp-copy h2{font-size:78px}.rsvp-copy p{font-size:21px}.paper-form{padding:29px 25px}.paper-form .options{gap:12px}.opening{height:400px}.letter strong{font-size:39px}.letter{gap:4px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation-duration:0.01ms!important;animation-delay:0ms!important}}
+.paper-form .options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.paper-form .options label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+}
+
+.paper-form .options input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+}
 </style></head>
 <body>
 <div class="demo-bar"><span>Nolié Studio</span><span>The Classic Collection · Demo</span></div>
