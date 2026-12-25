@@ -33,7 +33,7 @@ if (form) {
       if (!response.ok) throw new Error('Error al enviar');
       form.reset();
       feedback.style.color = '#287548';
-      feedback.textContent = '¡Gracias por tu consulta! Nos pondremos en contacto con vos pronto.';
+      feedback.textContent = 'Gracias por pensar en Nolié Studio! Hemos recibido tu consulta y nos pondremos en contacto muy pronto.';
     } catch {
       feedback.style.color = '#a83232';
       feedback.textContent = 'No pudimos enviar tu consulta. Por favor, intentá nuevamente.';
