@@ -1208,11 +1208,19 @@ form.addEventListener('submit', async (e) => {
     feedback.textContent = 'Enviando consulta...';
 
     try {
-        const response = await fetch(
+    const data = new FormData(form);
+
+    data.set('subject',
+        'Nolié Studio | Nueva consulta | ' +
+        data.get('name') + ' | ' +
+        data.get('service') + ' | #' + Date.now()
+    );
+
+    const response = await fetch(
             'https://formspree.io/f/xrpkrpwr',
             {
                 method: 'POST',
-                body: new FormData(form),
+                body: data,
                 headers: {
                     'Accept': 'application/json'
                 }
