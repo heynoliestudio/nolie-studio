@@ -10,7 +10,17 @@
     <link rel="icon" type="image/png" href="assets/favicon.png">
     <link rel="stylesheet" href="assets/style.css">
     <link rel="stylesheet" href="assets/invitaciones.css">
-  </head>
+  <style>
+.matrix tbody th{padding-block:0;overflow-wrap:anywhere}
+.matrix summary{display:flex;align-items:center;justify-content:space-between;gap:5px;cursor:pointer;list-style:none;min-height:44px;padding:8px 0}
+.matrix summary::-webkit-details-marker{display:none}
+.matrix summary span::before{content:"+";font:400 20px/1 Jost,sans-serif}
+.matrix details[open] span::before{content:"−"}
+.matrix summary:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.matrix details div{font-size:clamp(13px,1.1vw,16px);line-height:1.45;color:var(--muted);padding:0 4px 14px 0}
+.matrix tr:has(details[open]) td{vertical-align:top;padding-top:14px}
+</style>
+</head>
   <body>
 
     <a class="skip" href="#main">Saltar al contenido</a>
@@ -150,24 +160,24 @@
           <table class="matrix" aria-label="Funcionalidades y precios en pesos argentinos">
             <thead><tr><th scope="col">Funciones</th><th scope="col">Classic<small>$75.000</small></th><th scope="col">Editorial<small>$100.000</small></th><th scope="col">Bespoke<small>$130.000</small></th></tr></thead>
             <tbody>
-              <tr class="shared"><th scope="row">Colores y textos personalizados</th><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td></tr>
-              <tr class="shared"><th scope="row">Fecha, horarios, mapa y cuenta regresiva</th><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td></tr>
-              <tr class="shared"><th scope="row">Vestimenta y regalos</th><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td></tr>
-              <tr class="shared"><th scope="row">RSVP y cantidad de asistentes</th><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td></tr>
-              <tr class="shared"><th scope="row">Alergias y preferencias alimentarias</th><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td></tr>
-              <tr class="shared"><th scope="row">Alojamiento y enlace personalizado</th><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td></tr>
-              <tr class="shared"><th scope="row">Diseño para celular y computadora</th><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td></tr>
-              <tr class="shared"><th scope="row">Planilla de invitados</th><td><a href="#invitados">En preparación</a></td><td><a href="#invitados">En preparación</a></td><td><a href="#invitados">En preparación</a></td></tr>
-              <tr><th scope="row">Sobre interactivo</th><td>+$15.000</td><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td></tr>
-              <tr><th scope="row">Galería de fotos e historia de pareja</th><td><span aria-label="No incluido">—</span></td><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td></tr>
-              <tr><th scope="row">Sugerencias de canciones</th><td><span aria-label="No incluido">—</span></td><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td></tr>
-              <tr><th scope="row">Diseño exclusivo y secciones a medida</th><td><span aria-label="No incluido">—</span></td><td><span aria-label="No incluido">—</span></td><td><span aria-label="Incluido">✓</span></td></tr>
-              <tr><th scope="row">Video y animaciones personalizadas</th><td><span aria-label="No incluido">—</span></td><td><span aria-label="No incluido">—</span></td><td><span aria-label="Incluido">✓</span></td></tr>
-              <tr><th scope="row">Viaje y alojamiento de invitados</th><td><span aria-label="No incluido">—</span></td><td><span aria-label="No incluido">—</span></td><td><span aria-label="Incluido">✓</span></td></tr>
-              <tr><th scope="row">Rondas de ajustes</th><td>1</td><td>2</td><td>2</td></tr>
-              <tr class="shared"><th scope="row">Segundo idioma</th><td>+$25.000</td><td>+$25.000</td><td>+$25.000</td></tr>
-              <tr class="shared"><th scope="row">Save the Date digital</th><td>+$20.000</td><td>+$20.000</td><td>+$20.000</td></tr>
-              <tr class="shared"><th scope="row">Ronda extra de ajustes</th><td>+$10.000</td><td>+$10.000</td><td>+$10.000</td></tr>
+              <tr class="shared"><th scope="row"><details><summary>Colores y textos personalizados<span aria-hidden="true"></span></summary><div>Elegís la paleta de colores y adaptamos los textos al tono de tu celebración.</div></details></th><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td></tr>
+              <tr class="shared"><th scope="row"><details><summary>Fecha, horarios, mapa y cuenta regresiva<span aria-hidden="true"></span></summary><div>Tus invitados pueden consultar los horarios, abrir el mapa y ver cuánto falta para el gran día.</div></details></th><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td></tr>
+              <tr class="shared"><th scope="row"><details><summary>Vestimenta y regalos<span aria-hidden="true"></span></summary><div>Podés sugerir qué ponerse y compartir una lista de regalos o los datos para hacer una transferencia.</div></details></th><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td></tr>
+              <tr class="shared"><th scope="row"><details><summary>RSVP y cantidad de asistentes<span aria-hidden="true"></span></summary><div>Cada invitado confirma desde la invitación si va a asistir e indica cuántas personas van en total.</div></details></th><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td></tr>
+              <tr class="shared"><th scope="row"><details><summary>Alergias y preferencias alimentarias<span aria-hidden="true"></span></summary><div>Al confirmar, tus invitados pueden avisar si tienen alergias o necesitan un menú especial.</div></details></th><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td></tr>
+              <tr class="shared"><th scope="row"><details><summary>Alojamiento y enlace personalizado<span aria-hidden="true"></span></summary><div>Publicamos la invitación en un sitio con un enlace propio que podés compartir por WhatsApp o correo.</div></details></th><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td></tr>
+              <tr class="shared"><th scope="row"><details><summary>Diseño para celular y computadora<span aria-hidden="true"></span></summary><div>El texto, las fotos y los botones se adaptan al tamaño de cada pantalla.</div></details></th><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td></tr>
+              <tr class="shared"><th scope="row"><details><summary>Planilla de invitados<span aria-hidden="true"></span></summary><div>Estamos preparando una planilla privada para reunir las confirmaciones y los pedidos de menú. Todavía no está disponible.</div></details></th><td><a href="#invitados">En preparación</a></td><td><a href="#invitados">En preparación</a></td><td><a href="#invitados">En preparación</a></td></tr>
+              <tr><th scope="row"><details><summary>Sobre interactivo<span aria-hidden="true"></span></summary><div>Al tocar el sobre en pantalla, se abre con una animación y aparece la invitación.</div></details></th><td>+$15.000</td><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td></tr>
+              <tr><th scope="row"><details><summary>Galería de fotos e historia de pareja<span aria-hidden="true"></span></summary><div>Combinamos las fotos que elijan con un relato breve de cómo se conocieron y los momentos que quieren compartir.</div></details></th><td><span aria-label="No incluido">—</span></td><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td></tr>
+              <tr><th scope="row"><details><summary>Sugerencias de canciones<span aria-hidden="true"></span></summary><div>Tus invitados pueden proponer canciones para la fiesta desde la invitación.</div></details></th><td><span aria-label="No incluido">—</span></td><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td></tr>
+              <tr><th scope="row"><details><summary>Diseño exclusivo y secciones a medida<span aria-hidden="true"></span></summary><div>Creamos un diseño propio para tu evento y armamos secciones especiales, como una agenda de actividades para todo el fin de semana.</div></details></th><td><span aria-label="No incluido">—</span></td><td><span aria-label="No incluido">—</span></td><td><span aria-label="Incluido">✓</span></td></tr>
+              <tr><th scope="row"><details><summary>Video y animaciones personalizadas<span aria-hidden="true"></span></summary><div>Integramos video y animaciones pensadas para ustedes, como una apertura con sus iniciales.</div></details></th><td><span aria-label="No incluido">—</span></td><td><span aria-label="No incluido">—</span></td><td><span aria-label="Incluido">✓</span></td></tr>
+              <tr><th scope="row"><details><summary>Viaje y alojamiento de invitados<span aria-hidden="true"></span></summary><div>Quienes viajan pueden consultar cómo llegar, las opciones de traslado y dónde alojarse cerca del evento.</div></details></th><td><span aria-label="No incluido">—</span></td><td><span aria-label="No incluido">—</span></td><td><span aria-label="Incluido">✓</span></td></tr>
+              <tr><th scope="row"><details><summary>Rondas de ajustes<span aria-hidden="true"></span></summary><div>Cada ronda es una revisión de la invitación. Nos mandás todos tus cambios juntos y te devolvemos la versión actualizada.</div></details></th><td>1</td><td>2</td><td>2</td></tr>
+              <tr class="shared"><th scope="row"><details><summary>Segundo idioma<span aria-hidden="true"></span></summary><div>Podés sumar otro idioma al principal para que cada invitado elija en cuál leer la invitación.</div></details></th><td>+$25.000</td><td>+$25.000</td><td>+$25.000</td></tr>
+              <tr class="shared"><th scope="row"><details><summary>Save the Date digital<span aria-hidden="true"></span></summary><div>Es un anuncio digital que enviás antes de la invitación completa para que tus invitados reserven la fecha.</div></details></th><td>+$20.000</td><td>+$20.000</td><td>+$20.000</td></tr>
+              <tr class="shared"><th scope="row"><details><summary>Ronda extra de ajustes<span aria-hidden="true"></span></summary><div>Si ya usaste las rondas incluidas, podés sumar una revisión más para enviarnos nuevos cambios.</div></details></th><td>+$10.000</td><td>+$10.000</td><td>+$10.000</td></tr>
 
             </tbody>
           </table>
