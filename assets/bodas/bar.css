@@ -1,0 +1,8 @@
+@font-face{font-family:Label;src:url(../sans.ttf)}
+.studio,body:not(:has(.demo-home))>footer:has(a[href*="Cotizar"]){background:#380810;color:#fff0d6}
+.studio{display:flex;align-items:center;padding:0 5%;gap:3vw;height:58px;font:clamp(12px,1.2vw,16px) Label}
+.studio a{color:inherit;text-decoration:none}
+.studio a:first-child{margin-right:auto}
+.studio img{display:block;width:clamp(74px,10vw,110px);height:52px;object-fit:contain}
+.studio a:last-child{border-bottom:1px solid}
+@media(max-width:370px){.studio{padding:0 2%;gap:2vw;font-size:11px}}

@@ -36,7 +36,15 @@
 @media(max-width:850px){.pay-grid{grid-template-columns:1fr 1fr;gap:26px}.pay-grid header{grid-column:1/-1}.pay-grid p:not(.eyebrow){margin-top:8px}}
 @media(max-width:600px){.pay-grid{grid-template-columns:1fr}.pay-logos{display:grid;grid-template-columns:1fr 1fr;justify-items:center;gap:8px 0;margin-top:24px}.pay-logos span{font-size:16px}.pay-logos .mercadopago svg{width:32px}}
 </style>
-</head>
+<style>
+.stage .laptop{bottom:20%}.stage a{position:absolute;inset:0}
+.stage img{position:absolute;inset:4% 2.5% 6%;width:95%;height:90%;object-fit:cover;object-position:center top;transition:object-position 4s ease-in-out;border-radius:2%}
+.stage .mobile img{inset:2% 4%;width:92%;height:96%;border-radius:14% / 7%}
+.stage button{position:absolute;bottom:0;left:5%;font:inherit;font-size:clamp(12px,3.2cqw,15px);background:none;border:none;color:#370912;cursor:pointer;height:16%;min-height:28px}
+.stage:has([aria-pressed=true]) img{object-position:center bottom}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.stage a:hover img{object-position:center bottom}}
+@media(prefers-reduced-motion:reduce){.stage img{transition:none}}
+</style></head>
   <body>
 
     <a class="skip" href="#main">Saltar al contenido</a>
@@ -76,11 +84,10 @@
           <div class="catalog">
 
             <article class="offer classic">
-              <div class="stage" aria-hidden="true">
-                <div class="laptop"><span class="screen"><small>NOS CASAMOS</small><span>Clara <i>&amp;</i> Tomás</span><small>23 · 10 · 2027</small></span></div>
-                <div class="mobile"><span class="screen"><small>NOS CASAMOS</small><span>Clara <i>&amp;</i> Tomás</span><small>23 · 10 · 2027</small></span></div>
-              </div>
-              <div class="offer-body">
+              <div class="stage">
+ <a href="classic-collection/" aria-label="Abrir demo Classic"><span class="laptop"><img alt="" src="assets/bodas/classic1200.webp"></span><span class="mobile"><img alt="" src="assets/bodas/classic390.webp"></span></a>
+ <button type="button" aria-pressed="false" aria-label="Vista previa de Classic">Vista previa ↓</button></div>
+ <div class="offer-body">
                 <h3>Classic</h3>
                 <p class="cost"><strong>$75.000</strong> <s>$90.000</s> <b>16,7% OFF</b><small>ARS · sin abono mensual</small></p>
                 <p>Un diseño de catálogo que adaptamos a ustedes.</p>
@@ -91,32 +98,30 @@
             </article>
 
             <article class="offer editorial">
-              <div class="stage" aria-hidden="true">
-                <div class="laptop"><span class="screen"><small>NOS CASAMOS</small><span>Julia <i>&amp;</i> Nicolás</span><small>14 · 02 · 2027</small></span></div>
-                <div class="mobile"><span class="screen"><small>NOS CASAMOS</small><span>Julia <i>&amp;</i> Nicolás</span><small>14 · 02 · 2027</small></span></div>
-              </div>
-              <div class="offer-body">
+              <div class="stage">
+ <a href="editorial-collection/" aria-label="Abrir demo Editorial"><span class="laptop"><img alt="" src="assets/bodas/editorial1200.webp"></span><span class="mobile"><img alt="" src="assets/bodas/editorial390.webp"></span></a>
+ <button type="button" aria-pressed="false" aria-label="Vista previa de Editorial">Vista previa ↓</button></div>
+ <div class="offer-body">
                 <h3>Editorial<small>Recomendada</small></h3>
                 <p class="cost"><strong>$100.000</strong> <s>$125.000</s> <b>20% OFF</b><small>ARS · sin abono mensual</small></p>
                 <p>Todo lo de Classic, con espacio para contar su historia.</p>
                 <ul><li>Sobre interactivo</li><li>Galería, historia y sugerencias de canciones</li><li>2 rondas de ajustes</li></ul>
                 <a class="button solid" href="#presupuesto" data-plan="Editorial">Cotizar Editorial →</a>
-                <span>Diseño conceptual</span>
+                <a href="editorial-collection/" class="link">Ver demo interactiva</a>
               </div>
             </article>
 
             <article class="offer bespoke">
-              <div class="stage" aria-hidden="true">
-                <div class="laptop"><span class="screen"><small>NOS CASAMOS</small><span>Elena <i>&amp;</i> Mateo</span><small>12 · 12 · 2027</small></span></div>
-                <div class="mobile"><span class="screen"><small>NOS CASAMOS</small><span>Elena <i>&amp;</i> Mateo</span><small>12 · 12 · 2027</small></span></div>
-              </div>
-              <div class="offer-body">
+              <div class="stage">
+ <a href="bespoke-collection/" aria-label="Abrir demo Bespoke"><span class="laptop"><img alt="" src="assets/bodas/bespoke1200.webp"></span><span class="mobile"><img alt="" src="assets/bodas/bespoke390.webp"></span></a>
+ <button type="button" aria-pressed="false" aria-label="Vista previa de Bespoke">Vista previa ↓</button></div>
+ <div class="offer-body">
                 <h3>Bespoke</h3>
                 <p class="cost"><strong>$130.000</strong> <s>$200.000</s> <b>35% OFF</b><small>ARS · sin abono mensual</small></p>
                 <p>Todo lo de Editorial, con un diseño exclusivo desde cero.</p>
                 <ul><li>Video y animaciones a medida</li><li>Secciones de viaje o alojamiento</li><li>2 rondas de ajustes</li></ul>
                 <a class="button " href="#presupuesto" data-plan="Bespoke">Cotizar Bespoke →</a>
-                <span>Diseño conceptual</span>
+                <a href="bespoke-collection/" class="link">Ver demo interactiva</a>
               </div>
             </article>
 
@@ -250,5 +255,10 @@
         document.querySelectorAll('.matrix .shared').forEach(row => row.hidden = event.target.checked);
       });
     </script>
-  </body>
+  <script>
+document.querySelectorAll('.stage button').forEach(b=>b.onclick=()=>{
+ const on=b.getAttribute('aria-pressed')==='false';
+ b.setAttribute('aria-pressed',on);b.textContent=on?'Volver arriba ↑':'Vista previa ↓';
+});
+</script></body>
 </html>

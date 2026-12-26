@@ -8,6 +8,8 @@ const validPlan=x=>Object.hasOwn(prices,x);
 const currency=n=>'$'+n.toLocaleString('es-AR')+' ARS';
 const budget=document.querySelector('#budget');
 if(budget){
+ const selectedPlan=new URLSearchParams(location.search).get('collection');
+ if(validPlan(selectedPlan))budget.elements.package.value=selectedPlan;
  const select=budget.elements.package,env=document.querySelector('#extra-envelope'),envInput=env.querySelector('input');
  const getExtras=()=>[...budget.querySelectorAll('input[name=extra]:checked:not(:disabled)')].map(e=>e.value);
  const update=()=>{const show=select.value==='Classic';env.hidden=!show;envInput.disabled=!show;if(!show)envInput.checked=false;const total=prices[select.value]+getExtras().reduce((s,e)=>s+extraPrices[e],0);document.querySelector('#total').value=currency(total);document.querySelector('#deposit').textContent=currency(total / 2);return total;};
@@ -34,3 +36,4 @@ const webKind = new URLSearchParams(location.search).get('tipo');
 const webTypes = new Map([['orilla','una landing page'],['lume','una web de marca'],['forma','un portfolio'],['landing','una landing page'],['marca','un sitio web institucional'],['portfolio','un portfolio profesional'],['tienda','una tienda online'],['renovar','el rediseño de mi página actual']]);
 const webMessage = document.querySelector('textarea[name="message"]');
 if(webMessage && !webMessage.value && webTypes.has(webKind)) webMessage.value = 'Me interesa ' + webTypes.get(webKind) + '. ';
+
