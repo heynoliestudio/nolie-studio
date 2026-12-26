@@ -31,6 +31,6 @@ if(form){
 }
 
 const webKind = new URLSearchParams(location.search).get('tipo');
-const webTypes = new Map([['orilla','una landing page'],['lume','una web de marca'],['forma','un portfolio']]);
+const webTypes = new Map([['orilla','una landing page'],['lume','una web de marca'],['forma','un portfolio'],['landing','una landing page'],['marca','un sitio web institucional'],['portfolio','un portfolio profesional'],['tienda','una tienda online'],['renovar','el rediseño de mi página actual']]);
 const webMessage = document.querySelector('textarea[name="message"]');
 if(webMessage && !webMessage.value && webTypes.has(webKind)) webMessage.value = 'Me interesa ' + webTypes.get(webKind) + '. ';

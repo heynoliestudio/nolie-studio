@@ -60,3 +60,32 @@
  #proyectos article>a:hover img{transform:translateY(-66.6%);transition-duration:5s}
 }
 @media(prefers-reduced-motion:reduce){#proyectos .devices img{transition:none}}
+
+#main .section{padding-block:clamp(54px,8vw,114px)}
+#pagos{padding-block:clamp(36px,4vw,70px)}
+.demo-copy,.guide-copy,.end p{margin-top:20px;max-width:60ch}
+.guide-copy,.end p{color:var(--muted)}
+.end p{margin-inline:auto}.end small{display:block;margin-top:12px}
+#servicios summary small{color:var(--muted);font:15px Jost}
+#servicios summary{justify-content:flex-start;gap:18px;font:500 clamp(23px,2.1vw,36px)/1.15 var(--font)}
+#servicios summary:after{margin-left:auto;font:22px Jost}
+#servicios details div{padding:4px 0 6px 36px}
+#servicios h3{font:500 17px Jost}
+#servicios details p{padding:8px 0 14px;max-width:55ch}
+.extras{padding-block:44px}
+.six{display:grid;grid-template-columns:repeat(6,1fr);margin-top:26px;gap:18px;border-top:1px solid var(--line);padding-top:27px}
+.six div{text-align:center;font-size:16px}
+.six svg{display:block;width:32px;margin:0 auto 12px;stroke:currentColor;fill:none;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+#proceso .steps{position:relative;padding-left:28px;border-top:0;border-left:1px solid var(--line)}
+#proceso .steps:before{content:'';position:absolute;inset:0 auto 0 -1px;width:2px;background:var(--wine);transform-origin:top}
+#proceso .step{position:relative}
+#proceso .step:before{content:'';position:absolute;left:-34px;top:36px;width:11px;height:11px;border-radius:50%;background:var(--wine)}
+@supports(animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference){
+ #proceso .steps:before{animation:trace linear both;animation-timeline:view();animation-range:entry 0% exit 10%}
+ #proceso .step{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+ @keyframes trace{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+ @keyframes rise{from{opacity:.25;transform:translateY(15px)}to{opacity:1;transform:none}}
+ }}
+@media(max-width:1000px){.six{grid-template-columns:repeat(3,1fr);row-gap:28px}#proceso .step{grid-template-columns:1fr;gap:10px}}
+@media(max-width:600px){.six{grid-template-columns:repeat(2,1fr)}#servicios summary{gap:10px}#servicios details div{padding-left:0}.end h2{line-height:1.1}}
