@@ -29,3 +29,8 @@ if(form){
  const feedback=document.querySelector('#feedback'),button=form.querySelector('button[type=submit]');
  form.addEventListener('submit',async e=>{e.preventDefault();if(button.disabled)return;if(preview){feedback.textContent='¡Gracias! Esta vista previa no envía correos. En producción, la consulta llegará a Nolié Studio.';return;}button.disabled=true;feedback.style.color='';feedback.textContent='Enviando consulta…';const data=new FormData(form);const clean=v=>String(v||'').replace(/[\r\n]+/g,' ').trim().slice(0,100);data.set('subject','Nueva consulta | '+clean(data.get('name'))+' | '+clean(data.get('service'))+' #'+Date.now());try{const response=await fetch(form.action,{method:'POST',body:data,headers:{Accept:'application/json'}});if(!response.ok)throw Error();form.reset();feedback.style.color='#287548';feedback.textContent='¡Gracias por tu consulta! Nos pondremos en contacto pronto.';if(cp){extras=[];updateSelection()}}catch{feedback.style.color='#a83232';feedback.textContent='No pudimos enviar tu consulta. Por favor, intentá nuevamente.';}finally{button.disabled=false}});
 }
+
+const webKind = new URLSearchParams(location.search).get('tipo');
+const webTypes = new Map([['orilla','una landing page'],['lume','una web de marca'],['forma','un portfolio']]);
+const webMessage = document.querySelector('textarea[name="message"]');
+if(webMessage && !webMessage.value && webTypes.has(webKind)) webMessage.value = 'Me interesa ' + webTypes.get(webKind) + '. ';
