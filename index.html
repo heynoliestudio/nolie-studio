@@ -9,7 +9,7 @@
     <meta name="description" content="Estudio creativo de invitaciones digitales para casamientos y sitios web a medida. Descubrí colecciones desde $75.000 ARS y diseños personalizados.">
     <link rel="icon" type="image/png" href="assets/favicon.png">
     <link rel="stylesheet" href="assets/style.css">
-  </head>
+  <link rel="stylesheet" href="assets/inicio.css"></head>
   <body>
 
     <a class="skip" href="#main">Saltar al contenido</a>
@@ -30,15 +30,15 @@
       <section class="shell hero">
         <div class="hero-copy">
           <p class="eyebrow">Estudio creativo digital</p>
-          <h1>Diseño digital. <em>Identidad propia.</em></h1>
+          <h1><span>Diseño digital.</span> <em>Identidad propia.</em></h1>
           <p>Somos Nolié Studio, un estudio independiente especializado en invitaciones digitales y diseño web a medida. Creamos experiencias que reflejan la esencia de cada celebración, marca y proyecto.</p>
           <div class="actions">
-            <a href="#servicios" class="button solid">Explorar servicios</a>
-            <a href="contacto.html" class="button">Hablemos</a>
+            <a href="#servicios" class="button solid">Explorar servicios <span class="down">↓</span></a>
+            <a href="#consulta" class="button">Hablemos</a>
           </div>
         </div>
         <div class="hero-photo">
-          <img src="assets/aj.webp" alt="Portátil sobre una mesa bordó con la invitación de A&J en pantalla">
+          <div class="frame"><img fetchpriority="high" src="assets/aj.webp" alt="Portátil sobre una mesa bordó con la invitación de A&J en pantalla"></div>
           <div class="photo-caption">
             <span>Diseño, identidad y experiencia.</span>
             <span>Nolié Studio</span>
@@ -52,7 +52,7 @@
               <p class="eyebrow">Qué hacemos</p>
               <h2>Dos formas de <em>crear.</em></h2>
             </div>
-            <p>Elegí el camino que mejor se adapte a lo que querés contar.</p>
+            <p><a class="link" href="#proyectos">Explorar las demos ↓</a></p>
           </div>
           <div class="services-grid">
             <article class="service-card">
@@ -64,7 +64,7 @@
               </div>
             </article>
             <article class="service-card">
-              <a href="diseno-web.html" class="service-picture web"><img src="assets/aj.webp" alt="Web de casamiento de A&J con una acuarela de Bariloche" loading="lazy"></a>
+              <a href="diseno-web.html" class="service-picture web"><img src="assets/forma-nolie.webp" alt="Portfolio de arquitectura en una notebook junto a un cuaderno de Nolié" loading="lazy"></a>
               <div class="service-copy">
                 <h3>Diseño <em>web</em></h3>
                 <p>Sitios web para marcas, profesionales y proyectos que quieren una presencia digital auténtica, cuidada y funcional.</p>
@@ -74,25 +74,16 @@
           </div>
         </div>
       </section>
-      <section class="section dark">
-        <div class="shell feature">
-          <div class="feature-image">
-            <img src="assets/couple.png" alt="Pareja de novios en una fotografía editorial en blanco y negro" loading="lazy">
-            <div class="invite">
-              <p class="eyebrow">Nos casamos</p>
-              <h3>Clara <em>&</em> Tomás</h3>
-              <p>23 · OCT · 2027</p>
-            </div>
-          </div>
-          <div>
-            <p class="eyebrow">Nuestro trabajo</p>
-            <h2>Classic <em>Collection.</em></h2>
-            <p>Una invitación que se siente como una carta y funciona como un sitio web. Explorá Classic, Editorial y Bespoke, con propuestas desde $75.000 ARS.</p>
-            <div class="actions"><a class="button" href="classic-collection/">Ver invitación de ejemplo</a><a class="button" href="invitaciones.html#colecciones">Comparar colecciones</a></div>
-          </div>
-        </div>
-      </section>
-      <section class="section">
+      <section id="proyectos" class="dark section" aria-label="Proyectos destacados">
+<div class="shell"><div class="showhead"><div><p class="eyebrow">Proyectos conceptuales</p>
+<h2>El diseño <em>en acción.</em></h2></div>
+<div class="switch" aria-label="Tipo de proyecto" role="group"><button aria-pressed="true">Invitaciones</button><button aria-pressed="false">Diseño web</button></div></div><div class="exhibit"><div class="selection"><button aria-pressed="true"><small>01</small>Classic<i>Bariloche</i></button><button aria-pressed="false"><small>02</small>Editorial<i>Mendoza</i></button><button aria-pressed="false"><small>03</small>Bespoke<i>Toscana</i></button></div><div class="slides" aria-live="polite"><article class="slide"><a class="duo" href="classic-collection/" aria-label="Ver demo de Classic"><span class="desk"><img loading="lazy" src="assets/bodas/classic1200.webp" alt=""></span><span class="phone"><img loading="lazy" src="assets/bodas/classic390.webp" alt=""></span></a>
+  <div class="legend"><p>Clara y Tomás te invitan a conocer la hostería frente al lago y confirmar tu asistencia.</p><a class="link" href="classic-collection/">Ver demo ↗</a></div></article><article class="slide" hidden><a class="duo" href="editorial-collection.html" aria-label="Ver demo de Editorial"><span class="desk"><img loading="lazy" src="assets/bodas/editorial1200.webp" alt=""></span><span class="phone"><img loading="lazy" src="assets/bodas/editorial390.webp" alt=""></span></a>
+  <div class="legend"><p>Abrí el sobre de Julia y Nicolás, recorré su álbum y sugerí una canción para la fiesta.</p><a class="link" href="editorial-collection.html">Ver demo ↗</a></div></article><article class="slide" hidden><a class="duo" href="bespoke-collection.html" aria-label="Ver demo de Bespoke"><span class="desk"><img loading="lazy" src="assets/bodas/bespoke1200.webp" alt=""></span><span class="phone"><img loading="lazy" src="assets/bodas/bespoke390.webp" alt=""></span></a>
+  <div class="legend"><p>Un fin de semana con Elena y Mateo. Explorá la agenda, el video y la guía de viaje en dos idiomas.</p><a class="link" href="bespoke-collection.html">Ver demo ↗</a></div></article></div><div class="controls"><button aria-label="Anterior">←</button><span>01 / 03</span><button aria-label="Siguiente">→</button></div></div><div class="exhibit" hidden><div class="selection"><button aria-pressed="true"><small>01</small>Orilla<i>Hotelería</i></button><button aria-pressed="false"><small>02</small>LUME<i>Indumentaria</i></button><button aria-pressed="false"><small>03</small>Forma<i>Arquitectura</i></button></div><div class="slides" aria-live="polite"><article class="slide"><a class="duo" href="demo-orilla.html" aria-label="Ver demo de Orilla"><span class="desk"><img loading="lazy" src="assets/vista-orilla-1200.webp" alt=""></span><span class="phone"><img loading="lazy" src="assets/vista-orilla-390.webp" alt=""></span></a>
+  <div class="legend"><p>Recorré las habitaciones de un hotel en la Patagonia y simulá el costo de tu estadía.</p><a class="link" href="demo-orilla.html">Ver demo ↗</a></div></article><article class="slide" hidden><a class="duo" href="demo-lume.html" aria-label="Ver demo de LUME"><span class="desk"><img loading="lazy" src="assets/vista-lume-1200.webp" alt=""></span><span class="phone"><img loading="lazy" src="assets/vista-lume-390.webp" alt=""></span></a>
+  <div class="legend"><p>Filtrá la colección, elegí tu talle y armá tu bolsa de compras.</p><a class="link" href="demo-lume.html">Ver demo ↗</a></div></article><article class="slide" hidden><a class="duo" href="demo-forma.html" aria-label="Ver demo de Forma"><span class="desk"><img loading="lazy" src="assets/vista-forma-1200.webp" alt=""></span><span class="phone"><img loading="lazy" src="assets/vista-forma-390.webp" alt=""></span></a>
+  <div class="legend"><p>Recorré las obras del estudio y abrí cada proyecto para ver las fotos y su ficha técnica.</p><a class="link" href="demo-forma.html">Ver demo ↗</a></div></article></div><div class="controls"><button aria-label="Anterior">←</button><span>01 / 03</span><button aria-label="Siguiente">→</button></div></div><a class="link more" href="invitaciones.html#colecciones">Comparar colecciones ↗</a></div></section><section class="section">
         <div class="shell process">
           <div>
             <p class="eyebrow">Cómo trabajamos</p>
@@ -109,12 +100,12 @@
             </div>
             <div class="step">
               <h3>Publicamos.</h3>
-              <p>Preparamos tu página para compartir, revisar y disfrutar desde cualquier pantalla.</p>
+              <p>Con tu aprobación, publicamos el sitio y comprobamos que todo funcione en celular y computadora.</p>
             </div>
           </div>
         </div>
       </section>
-      <section class="section contact">
+      <section id="consulta" class="section contact">
         <div class="shell contact-grid">
           <div>
             <p class="eyebrow">Empecemos algo</p>
@@ -141,5 +132,5 @@
       </div>
     </footer>
     <script src="assets/app.js"></script>
-  </body>
+  <script src="assets/inicio.js"></script></body>
 </html>
