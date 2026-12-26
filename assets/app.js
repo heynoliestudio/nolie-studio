@@ -2,7 +2,7 @@ const menu=document.querySelector('.menu'),nav=document.querySelector('.navlinks
 menu?.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'});
 nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));
 const preview = false;
-const prices={Classic:75000,Editorial:105000,Bespoke:135000};
+const prices={Classic:75000,Editorial:100000,Bespoke:130000};
 const extraPrices={'Segundo idioma':25000,'Save the Date':20000,'Sobre interactivo':15000,'Ronda adicional':10000};
 const validPlan=x=>Object.hasOwn(prices,x);
 const currency=n=>'$'+n.toLocaleString('es-AR')+' ARS';
