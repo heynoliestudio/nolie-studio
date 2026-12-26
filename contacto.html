@@ -1,14 +1,17 @@
 <!doctype html>
 <html lang="es">
   <head>
+
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#38080e">
-    <title>Contacto · Nolié Studio</title>
+    <title>Contacto y presupuestos | Nolié Studio</title>
+    <meta name="description" content="Consultá por invitaciones digitales o diseño web a medida. Elegí tu colección y contanos tu proyecto.">
     <link rel="icon" type="image/png" href="assets/favicon.png">
     <link rel="stylesheet" href="assets/style.css">
   </head>
   <body>
+
     <a class="skip" href="#main">Saltar al contenido</a>
     <header class="header">
       <div class="shell nav">
@@ -37,6 +40,9 @@
             <label>Nombre<input class="field" name="name" required autocomplete="name" placeholder="Tu nombre"></label>
             <label>Email<input class="field" name="email" type="email" required autocomplete="email" placeholder="tu@email.com"></label>
             <label>Servicio<select class="field" name="service" required><option value="">Elegí un servicio</option><option>Invitaciones digitales</option><option>Diseño web</option></select></label>
+            <div id="selection" class="contact-selection" hidden><p class="eyebrow">Tu selección</p><h3 id="selection-title"></h3><p id="selection-extras"></p><p id="selection-total"></p></div>
+            <input type="hidden" name="collection"><input type="hidden" name="extras"><input type="hidden" name="estimate">
+            <label id="collection-choice" hidden>Colección<select class="field" id="contact-package"><option value="">Todavía no sé</option><option>Classic</option><option>Editorial</option><option>Bespoke</option></select></label>
             <label>Tu proyecto<textarea class="field" name="message" required placeholder="Contanos qué estás imaginando"></textarea></label>
             <button class="button solid" type="submit">Enviar consulta</button>
             <p class="form-note" id="feedback" role="status"></p>
