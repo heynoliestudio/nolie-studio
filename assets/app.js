@@ -10,7 +10,7 @@ const budget=document.querySelector('#budget');
 if(budget){
  const select=budget.elements.package,env=document.querySelector('#extra-envelope'),envInput=env.querySelector('input');
  const getExtras=()=>[...budget.querySelectorAll('input[name=extra]:checked:not(:disabled)')].map(e=>e.value);
- const update=()=>{const show=select.value==='Classic';env.hidden=!show;envInput.disabled=!show;if(!show)envInput.checked=false;const total=prices[select.value]+getExtras().reduce((s,e)=>s+extraPrices[e],0);document.querySelector('#total').value=currency(total);return total;};
+ const update=()=>{const show=select.value==='Classic';env.hidden=!show;envInput.disabled=!show;if(!show)envInput.checked=false;const total=prices[select.value]+getExtras().reduce((s,e)=>s+extraPrices[e],0);document.querySelector('#total').value=currency(total);document.querySelector('#deposit').textContent=currency(total / 2);return total;};
  budget.addEventListener('change',update);
  document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>{select.value=a.dataset.plan;update()}));
  budget.addEventListener('submit',e=>{e.preventDefault();const q=new URLSearchParams({service:'Invitaciones digitales',collection:select.value,extras:getExtras().join('|')});location.href='contacto.html?'+q;});update();

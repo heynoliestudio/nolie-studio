@@ -9,6 +9,7 @@
     <meta name="description" content="Invitaciones digitales de casamiento personalizadas desde $65.000 ARS. Compará Classic, Editorial y Bespoke, con RSVP y diseño para celulares.">
     <link rel="icon" type="image/png" href="assets/favicon.png">
     <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/invitaciones.css">
   </head>
   <body>
 
@@ -27,53 +28,154 @@
       </div>
     </header>
     <main id="main">
-      <section class="shell wedding-hero">
-        <div class="wedding-copy">
-          <p class="eyebrow">Invitaciones digitales para casamientos</p>
-          <h1>Tu historia empieza <em>aquí.</em></h1>
-          <p>Una invitación que se siente como ustedes. Reuní los detalles de tu celebración, recibí las confirmaciones y compartí un recuerdo único en un solo enlace.</p>
-          <div class="actions"><a class="button solid" href="#colecciones">Ver colecciones y precios</a><a class="button" href="classic-collection/">Explorar una invitación</a></div>
-          <p class="hero-price">Desde <strong>$65.000 ARS</strong> · Pago único</p>
-        </div>
-        <div class="wedding-visual">
-          <img src="assets/hero.png" alt="Sobre color marfil con sello de lacre sobre terciopelo bordó" fetchpriority="high">
-          <a class="mini-phone" href="classic-collection/" aria-label="Abrir demostración Classic"><span class="phone-cut"></span><div class="phone-content"><span>Nos casamos</span><strong>Clara<br><i>&</i> Tomás</strong><small>23 · 10 · 2027</small><span class="phone-rule"></span><span class="phone-link">Ver invitación</span></div></a>
+
+      <section class="intro">
+        <div class="shell">
+          <div class="lead">
+            <p class="eyebrow">Invitaciones digitales</p>
+            <h1>Tu historia<br><em>empieza aquí.</em></h1>
+            <p>Una invitación con todos los detalles de tu casamiento y las confirmaciones de asistencia en un solo enlace.</p>
+            <p class="from">Desde $65.000 ARS <span>· Pago único</span></p>
+            <div class="choices"><a class="button solid" href="#colecciones">Ver colecciones ↓</a><a class="link" href="#presupuesto">Cotizar ahora</a></div>
+          </div>
+          <a class="cover" href="classic-collection/" aria-label="Ver invitación de ejemplo Classic">
+            <span class="mobile"><span class="screen"><small>NOS CASAMOS</small><span>Clara <i>&amp;</i> Tomás</span><small>23 · 10 · 2027</small></span></span>
+            <span class="demo-link">Ver invitación de ejemplo ↗</span>
+          </a>
         </div>
       </section>
-      <section class="benefit-strip" aria-label="Incluido en todas las colecciones"><div class="shell"><span>Confirmación de asistencia</span><span>Diseño personalizado</span><span>Enlace para compartir</span><span>Adaptada a móviles</span></div></section>
       <section class="section paper" id="colecciones">
         <div class="shell">
-          <div class="section-top"><div><p class="eyebrow">Colecciones y precios</p><h2>Elegí tu <em>forma de celebrar.</em></h2></div><p>Tres experiencias, un mismo cuidado por los detalles. Todas incluyen las herramientas esenciales para organizar tu evento.</p></div>
-          <div class="plans">
-            <article class="plan">
-              <a class="plan-art art-classic" href="classic-collection/"><div class="art-paper"><small>Nos casamos</small><strong>Clara <i>&</i><br>Tomás</strong><small>23 · OCT · 2027</small><span>Descubrir la invitación</span></div></a>
-              <div class="plan-body"><h3>Classic</h3><p class="plan-desc">Elegancia atemporal y todos los detalles esenciales en un diseño de nuestra colección.</p><div class="plan-price">$65.000 <span>ARS</span></div><p class="muted small">Pago único</p><ul><li>Diseño de catálogo personalizado</li><li>RSVP, mapa y cuenta regresiva</li><li>Dress code y regalos</li><li>Registro de invitados</li><li>1 ronda de ajustes</li></ul><a href="#presupuesto" class="button solid plan-select" data-plan="Classic">Elegir Classic</a><a class="link" href="classic-collection/">Ver demo interactiva</a></div>
+          <div class="heading"><h2>Las <em>colecciones.</em></h2><a class="link" href="#comparar">Comparar las tres ↓</a></div>
+          <div class="catalog">
+
+            <article class="offer classic">
+              <div class="stage" aria-hidden="true">
+                <div class="laptop"><span class="screen"><small>NOS CASAMOS</small><span>Clara <i>&amp;</i> Tomás</span><small>23 · 10 · 2027</small></span></div>
+                <div class="mobile"><span class="screen"><small>NOS CASAMOS</small><span>Clara <i>&amp;</i> Tomás</span><small>23 · 10 · 2027</small></span></div>
+              </div>
+              <div class="offer-body">
+                <h3>Classic</h3>
+                <p class="cost">$65.000 <small>ARS · pago único</small></p>
+                <p>Un diseño de catálogo que adaptamos a ustedes.</p>
+                <ul><li>Colores y textos personalizados</li><li>Información del evento y RSVP</li><li>1 ronda de ajustes</li></ul>
+                <a class="button " href="#presupuesto" data-plan="Classic">Cotizar Classic →</a>
+                <a href="classic-collection/" class="link">Ver demo interactiva</a>
+              </div>
             </article>
-            <article class="plan featured-plan">
-              <div class="plan-art art-editorial"><div class="art-photo"></div><div class="art-overlay"><small>Una historia de amor</small><strong>Clara <i>&</i> Tomás</strong><span>23 de octubre, 2027</span></div></div>
-              <div class="plan-body"><p class="recommended">Nuestra recomendación</p><h3>Editorial</h3><p class="plan-desc">Una experiencia con identidad propia, más recursos visuales y espacio para su historia.</p><div class="plan-price">$95.000 <span>ARS</span></div><p class="muted small">Pago único</p><ul><li>Todo lo incluido en Classic</li><li>Sobre interactivo y galería</li><li>Historia de la pareja</li><li>Sugerencias de canciones</li><li>2 rondas de ajustes</li></ul><a href="#presupuesto" class="button solid plan-select" data-plan="Editorial">Elegir Editorial</a><span class="small muted">Imagen conceptual de la colección</span></div>
+
+            <article class="offer editorial">
+              <div class="stage" aria-hidden="true">
+                <div class="laptop"><span class="screen"><small>NOS CASAMOS</small><span>Julia <i>&amp;</i> Nicolás</span><small>14 · 02 · 2027</small></span></div>
+                <div class="mobile"><span class="screen"><small>NOS CASAMOS</small><span>Julia <i>&amp;</i> Nicolás</span><small>14 · 02 · 2027</small></span></div>
+              </div>
+              <div class="offer-body">
+                <h3>Editorial<small>Recomendada</small></h3>
+                <p class="cost">$95.000 <small>ARS · pago único</small></p>
+                <p>Todo lo de Classic, con espacio para contar su historia.</p>
+                <ul><li>Sobre interactivo</li><li>Galería, historia y sugerencias de canciones</li><li>2 rondas de ajustes</li></ul>
+                <a class="button solid" href="#presupuesto" data-plan="Editorial">Cotizar Editorial →</a>
+                <span>Diseño conceptual</span>
+              </div>
             </article>
-            <article class="plan">
-              <div class="plan-art art-bespoke"><div class="art-border"><small>Celebramos el amor</small><strong><i>Elena</i><br>& Mateo</strong><span>12 · 12 · 2027</span></div></div>
-              <div class="plan-body"><h3>Bespoke</h3><p class="plan-desc">Una invitación concebida para ustedes, con mayor libertad creativa y secciones a medida.</p><div class="plan-price">$125.000 <span>ARS</span></div><p class="muted small">Pago único</p><ul><li>Todo lo incluido en Editorial</li><li>Diseño exclusivo desde cero</li><li>Video y animaciones a medida</li><li>Secciones de viaje o alojamiento</li><li>2 rondas de ajustes</li></ul><a href="#presupuesto" class="button solid plan-select" data-plan="Bespoke">Elegir Bespoke</a><span class="small muted">Imagen conceptual de la colección</span></div>
+
+            <article class="offer bespoke">
+              <div class="stage" aria-hidden="true">
+                <div class="laptop"><span class="screen"><small>NOS CASAMOS</small><span>Elena <i>&amp;</i> Mateo</span><small>12 · 12 · 2027</small></span></div>
+                <div class="mobile"><span class="screen"><small>NOS CASAMOS</small><span>Elena <i>&amp;</i> Mateo</span><small>12 · 12 · 2027</small></span></div>
+              </div>
+              <div class="offer-body">
+                <h3>Bespoke</h3>
+                <p class="cost">$125.000 <small>ARS · pago único</small></p>
+                <p>Todo lo de Editorial, con un diseño exclusivo desde cero.</p>
+                <ul><li>Video y animaciones a medida</li><li>Secciones de viaje o alojamiento</li><li>2 rondas de ajustes</li></ul>
+                <a class="button " href="#presupuesto" data-plan="Bespoke">Cotizar Bespoke →</a>
+                <span>Diseño conceptual</span>
+              </div>
             </article>
+
           </div>
-          <p class="plans-note">Precios de lanzamiento. La contratación se confirma mediante presupuesto. La gestión automática de invitados se habilitará previa validación del sistema.</p>
+          <p class="fine">Precios de lanzamiento en pesos argentinos. Confirmamos la contratación por presupuesto.</p>
         </div>
       </section>
-      <section class="section line included"><div class="shell"><div class="section-top"><div><p class="eyebrow">Incluido en todos los paquetes</p><h2>Todo lo esencial, <em>sin extras.</em></h2></div><p>Una invitación digital no debería complicar la organización de tu evento. Pensamos cada función para que sea fácil de utilizar.</p></div>
-      <div class="included-grid">
-        <article><span class="outline-icon">01</span><h3>La invitación</h3><p>Fecha, horarios, ubicación, cuenta regresiva, vestimenta y regalos en un único lugar.</p></article>
-        <article><span class="outline-icon">02</span><h3>Los invitados</h3><p>Formulario RSVP con asistencia, cantidad de personas y preferencias alimentarias.</p></article>
-        <article><span class="outline-icon">03</span><h3>Un enlace</h3><p>Un sitio adaptado a celulares y computadoras, listo para compartir con tus invitados.</p></article>
-      </div>
-      <div class="guest-feature"><div><p class="eyebrow">Menos mensajes, más tiempo</p><h3>Todos tus invitados <em>en orden.</em></h3><p>La gestión de invitados prevista incluye una planilla privada con las confirmaciones, alergias y preferencias. Así podés organizar tu celebración de manera sencilla.</p><a class="link" href="classic-collection/#rsvp">Probar el formulario de ejemplo</a><p class="small muted">Vista ilustrativa. El registro automático en Google Sheets aún está en preparación.</p></div><div class="guest-board"><div class="board-title">Confirmaciones de asistencia <small>Ejemplo</small></div><div class="board-summary"><div><strong>3</strong><span>Asisten</span></div><div><strong>1</strong><span>No asiste</span></div><div><strong>4</strong><span>Respuestas</span></div></div><table><thead><tr><th>Invitado</th><th>Asistencia</th><th>Menú</th></tr></thead><tbody><tr><td>María L.</td><td class="yes">Sí</td><td>Vegetariano</td></tr><tr><td>Juan G.</td><td class="yes">Sí</td><td>Sin gluten</td></tr><tr><td>Pedro M.</td><td class="no">No</td><td>—</td></tr><tr><td>Ana D.</td><td class="yes">Sí</td><td>Tradicional</td></tr></tbody></table></div></div>
-      </div></section>
-      <section class="section paper line" id="comparar"><div class="shell"><p class="eyebrow">Comparación de colecciones</p><h2>Los detalles <em>hacen la diferencia.</em></h2><p class="compare-intro">Encontrá fácilmente la opción que mejor se adapte a tu celebración.</p>
-      <div class="compare-wrap" role="region" aria-label="Comparar colecciones" tabindex="0"><table class="compare"><thead><tr><th scope="col">Funcionalidades</th><th scope="col">Classic<br><small>$65.000</small></th><th scope="col">Editorial<br><small>$95.000</small></th><th scope="col">Bespoke<br><small>$125.000</small></th></tr></thead><tbody>
-      <tr><th scope="row">Personalización de colores y textos</th><td>✓</td><td>✓</td><td>✓</td></tr><tr><th scope="row">Mapa, cuenta regresiva e información del evento</th><td>✓</td><td>✓</td><td>✓</td></tr><tr><th scope="row">RSVP y preferencias alimentarias</th><td>✓</td><td>✓</td><td>✓</td></tr><tr><th scope="row">Gestión de invitados (en preparación)</th><td>✓</td><td>✓</td><td>✓</td></tr><tr><th scope="row">Hosting y enlace personalizado</th><td>✓</td><td>✓</td><td>✓</td></tr><tr><th scope="row">Dress code y regalos</th><td>✓</td><td>✓</td><td>✓</td></tr><tr><th scope="row">Sobre interactivo</th><td>Adicional</td><td>✓</td><td>✓</td></tr><tr><th scope="row">Galería de fotos e historia de pareja</th><td>—</td><td>✓</td><td>✓</td></tr><tr><th scope="row">Sugerencias de canciones</th><td>—</td><td>✓</td><td>✓</td></tr><tr><th scope="row">Diseño exclusivo y secciones a medida</th><td>—</td><td>—</td><td>✓</td></tr><tr><th scope="row">Video y animaciones personalizadas</th><td>—</td><td>—</td><td>✓</td></tr><tr><th scope="row">Rondas de ajustes</th><td>1</td><td>2</td><td>2</td></tr><tr><th scope="row">Segundo idioma</th><td>+$25.000</td><td>+$25.000</td><td>+$25.000</td></tr>
-      </tbody></table></div></div></section>
-      <section class="section dark" id="presupuesto"><div class="shell budget-grid"><div><p class="eyebrow">Personalizá tu invitación</p><h2>Tu celebración, <em>a tu manera.</em></h2><p>Seleccioná una colección y agregá solo lo que necesites. Te mostramos el importe estimado antes de iniciar la consulta.</p><div class="budget-terms"><strong>50% al contratar · 50% antes de publicar</strong><span>Presupuesto válido por 15 días desde su emisión.</span></div></div><form class="budget-card" id="budget"><label for="package">Colección</label><select class="field" id="package" name="package"><option value="Classic">Classic — $65.000</option><option value="Editorial" selected>Editorial — $95.000</option><option value="Bespoke">Bespoke — $125.000</option></select><fieldset><legend>Servicios adicionales</legend><label class="extra"><input type="checkbox" name="extra" value="Segundo idioma" data-price="25000"><span>Segundo idioma</span><strong>+$25.000</strong></label><label class="extra"><input type="checkbox" name="extra" value="Save the Date" data-price="20000"><span>Save the Date digital</span><strong>+$20.000</strong></label><label class="extra" id="extra-envelope" hidden><input type="checkbox" name="extra" value="Sobre interactivo" data-price="15000" disabled><span>Sobre interactivo</span><strong>+$15.000</strong></label><label class="extra"><input type="checkbox" name="extra" value="Ronda adicional" data-price="10000"><span>Ronda adicional de ajustes</span><strong>+$10.000</strong></label></fieldset><div class="estimate"><span>Total estimado</span><output id="total" aria-live="polite">$95.000 ARS</output></div><button type="submit" class="button solid">Consultar disponibilidad</button><p class="small muted">Sin compromiso de compra. Dominio propio del evento, si lo deseás, se cotiza aparte.</p></form></div></section>
+      <section class="section shell" id="incluido">
+        <p class="eyebrow">Incluido en las tres colecciones</p>
+        <h2>Todo lo esencial, <em>sin extras.</em></h2>
+        <div class="essentials">
+          <article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2z M2 5l10 8 10-8 M2 19l7-8m6 0 7 8"/></svg>
+            <h3>La invitación</h3><p>Adaptamos los colores y los textos a tu estilo. Sumamos horarios, mapa, cuenta regresiva, código de vestimenta y regalos.</p>
+          </article>
+          <article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 0-8 4 4 0 1 0 0 8 M2 21a7 7 0 0 1 14 0 M16 5a4 4 0 0 1 0 7m2 3q4 1 4 6"/></svg>
+            <h3>Los invitados</h3><p>Cada invitado puede confirmar si asiste, indicar cuántas personas van y avisar sobre alergias o preferencias alimentarias.</p>
+          </article>
+          <article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 14l4-4 M8 10l-4 4a4.25 4.25 0 0 0 6 6l4-4 M10 8l4-4a4.25 4.25 0 0 1 6 6l-4 4"/></svg>
+            <h3>Un solo enlace</h3><p>Compartí la invitación por WhatsApp o email. Incluye alojamiento y un enlace personalizado que se abre en celulares y computadoras.</p>
+          </article>
+
+        </div>
+        <div class="guest-feature" id="invitados">
+          <div>
+            <p class="eyebrow">Gestión de invitados</p>
+            <h3>Todos tus invitados <em>en orden.</em></h3>
+            <p>¿Cuántos vienen? ¿Qué menús hay que pedir? Probá los filtros del ejemplo para ver cómo se organizan las respuestas.</p>
+            <a class="link" href="classic-collection/#rsvp">Probar el formulario RSVP ↗</a>
+            <p class="small muted">Estamos preparando el registro automático en una planilla privada de Google Sheets. La demo solo guarda respuestas en tu navegador.</p>
+          </div>
+          <div class="guest-board">
+            <div class="board-title">Confirmaciones de asistencia <small>Ejemplo</small></div>
+            <div class="board-summary" role="group" aria-label="Filtrar respuestas del ejemplo">
+              <button type="button" aria-pressed="true" data-show="all"><strong>4</strong>Respuestas</button>
+              <button type="button" aria-pressed="false" data-show="yes"><strong>3</strong>Asisten</button>
+              <button type="button" aria-pressed="false" data-show="no"><strong>1</strong>No asiste</button>
+            </div>
+            <table aria-label="Ejemplo de respuestas"><thead><tr><th>Invitado</th><th>Asistencia</th><th>Menú</th></tr></thead>
+              <tbody>
+                <tr data-status="yes"><td>María L.</td><td class="yes">Sí</td><td>Vegetariano</td></tr>
+                <tr data-status="yes"><td>Juan G.</td><td class="yes">Sí</td><td>Sin gluten</td></tr>
+                <tr data-status="no"><td>Pedro M.</td><td class="no">No</td><td>—</td></tr>
+                <tr data-status="yes"><td>Ana D.</td><td class="yes">Sí</td><td>Tradicional</td></tr>
+
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section class="section paper" id="comparar">
+        <div class="shell">
+          <p class="eyebrow">Comparación de colecciones</p>
+          <div class="heading">
+            <h2>¿Cuál <em>elegir?</em></h2>
+            <label class="diff"><input type="checkbox" id="differences"> Ver solo las diferencias</label>
+          </div>
+          <table class="matrix" aria-label="Funcionalidades y precios en pesos argentinos">
+            <thead><tr><th scope="col">Funciones</th><th scope="col">Classic<small>$65.000</small></th><th scope="col">Editorial<small>$95.000</small></th><th scope="col">Bespoke<small>$125.000</small></th></tr></thead>
+            <tbody>
+              <tr class="shared"><th scope="row">Colores y textos personalizados</th><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td></tr>
+              <tr class="shared"><th scope="row">Fecha, horarios, mapa y cuenta regresiva</th><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td></tr>
+              <tr class="shared"><th scope="row">Vestimenta y regalos</th><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td></tr>
+              <tr class="shared"><th scope="row">RSVP y cantidad de asistentes</th><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td></tr>
+              <tr class="shared"><th scope="row">Alergias y preferencias alimentarias</th><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td></tr>
+              <tr class="shared"><th scope="row">Alojamiento y enlace personalizado</th><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td></tr>
+              <tr class="shared"><th scope="row">Diseño para celular y computadora</th><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td></tr>
+              <tr class="shared"><th scope="row">Planilla de invitados</th><td><a href="#invitados">En preparación</a></td><td><a href="#invitados">En preparación</a></td><td><a href="#invitados">En preparación</a></td></tr>
+              <tr><th scope="row">Sobre interactivo</th><td>+$15.000</td><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td></tr>
+              <tr><th scope="row">Galería de fotos e historia de pareja</th><td><span aria-label="No incluido">—</span></td><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td></tr>
+              <tr><th scope="row">Sugerencias de canciones</th><td><span aria-label="No incluido">—</span></td><td><span aria-label="Incluido">✓</span></td><td><span aria-label="Incluido">✓</span></td></tr>
+              <tr><th scope="row">Diseño exclusivo y secciones a medida</th><td><span aria-label="No incluido">—</span></td><td><span aria-label="No incluido">—</span></td><td><span aria-label="Incluido">✓</span></td></tr>
+              <tr><th scope="row">Video y animaciones personalizadas</th><td><span aria-label="No incluido">—</span></td><td><span aria-label="No incluido">—</span></td><td><span aria-label="Incluido">✓</span></td></tr>
+              <tr><th scope="row">Viaje y alojamiento de invitados</th><td><span aria-label="No incluido">—</span></td><td><span aria-label="No incluido">—</span></td><td><span aria-label="Incluido">✓</span></td></tr>
+              <tr><th scope="row">Rondas de ajustes</th><td>1</td><td>2</td><td>2</td></tr>
+              <tr class="shared"><th scope="row">Segundo idioma</th><td>+$25.000</td><td>+$25.000</td><td>+$25.000</td></tr>
+              <tr class="shared"><th scope="row">Save the Date digital</th><td>+$20.000</td><td>+$20.000</td><td>+$20.000</td></tr>
+              <tr class="shared"><th scope="row">Ronda extra de ajustes</th><td>+$10.000</td><td>+$10.000</td><td>+$10.000</td></tr>
+
+            </tbody>
+          </table>
+          <p class="fine">✓ Incluido &nbsp; · &nbsp; — No incluido &nbsp; · &nbsp; + Adicional opcional &nbsp; · &nbsp; Precios en ARS</p>
+          <a class="button solid" href="#presupuesto">Calcular mi presupuesto ↓</a>
+        </div>
+      </section>
+      <section class="section dark" id="presupuesto"><div class="shell budget-grid"><div><p class="eyebrow">Cotizador</p><h2>Armá tu <em>presupuesto.</em></h2><p>Elegí tu colección y sumá los adicionales que quieras. El total se actualiza al instante.</p><div class="budget-terms"><strong>50% al contratar · 50% antes de publicar</strong><span>Presupuesto válido por 15 días desde su emisión.</span></div></div><form class="budget-card" id="budget"><label for="package">Colección</label><select class="field" id="package" name="package"><option value="Classic">Classic — $65.000</option><option value="Editorial" selected>Editorial — $95.000</option><option value="Bespoke">Bespoke — $125.000</option></select><fieldset><legend>Adicionales opcionales</legend><label class="extra"><input type="checkbox" name="extra" value="Segundo idioma" data-price="25000"><span>Segundo idioma</span><strong>+$25.000</strong></label><label class="extra"><input type="checkbox" name="extra" value="Save the Date" data-price="20000"><span>Save the Date digital</span><strong>+$20.000</strong></label><label class="extra" id="extra-envelope" hidden><input type="checkbox" name="extra" value="Sobre interactivo" data-price="15000" disabled><span>Sobre interactivo</span><strong>+$15.000</strong></label><label class="extra"><input type="checkbox" name="extra" value="Ronda adicional" data-price="10000"><span>Otra ronda de ajustes</span><strong>+$10.000</strong></label></fieldset><div class="estimate"><span>Total estimado</span><output id="total" aria-live="polite">$95.000 ARS</output></div><p class="deposit">Para reservar (50%) <span id="deposit"></span></p><button type="submit" class="button solid">Consultar disponibilidad →</button><p class="small muted">Sin compromiso de compra. Dominio propio del evento, si lo deseás, se cotiza aparte.</p></form></div></section>
       <section class="section line"><div class="shell process"><div><p class="eyebrow">Nuestro proceso</p><h2>De la idea al <em>gran día.</em></h2></div><div class="steps"><div class="step"><h3>Elegí.</h3><p>Seleccioná tu colección y contanos los detalles de tu celebración.</p></div><div class="step"><h3>Personalizamos.</h3><p>Recibimos tus fotos, textos y datos del evento. Preparamos la invitación para que la revises.</p></div><div class="step"><h3>Compartí.</h3><p>Publicamos la invitación y te entregamos el enlace para compartir con tus invitados.</p></div></div></div></section>
       <section class="section paper line"><div class="shell faq-layout"><div><p class="eyebrow">Preguntas frecuentes</p><h2>Antes de <em>empezar.</em></h2></div><div class="faqs">
       <details><summary>¿Puedo elegir cualquier idioma?</summary><p>Sí. Todas las colecciones admiten un segundo idioma por $25.000 adicionales. Confirmamos la disponibilidad de traducción antes de contratar.</p></details>
@@ -83,7 +185,7 @@
       <details><summary>¿Qué pasa si necesito cambiar algún detalle?</summary><p>Classic incluye una ronda de ajustes; Editorial y Bespoke incluyen dos. Los cambios adicionales tienen un costo según su alcance.</p></details>
       <details><summary>¿Puedo usar mi propio dominio?</summary><p>Sí. Todas las propuestas incluyen un enlace personalizado del estudio. Si preferís un dominio independiente, se cotiza aparte.</p></details>
       </div></div></section>
-      <section class="closing-invite"><div class="shell"><p class="eyebrow">Nolié Studio</p><h2>Hagamos de ese día <em>algo inolvidable.</em></h2><a class="button solid" href="#presupuesto">Encontrar mi invitación</a></div></section>
+      <section class="closing-invite"><div class="shell"><p class="eyebrow">Nolié Studio</p><h2>Hagamos de ese día <em>algo inolvidable.</em></h2><a class="button solid" href="#presupuesto">Cotizar mi invitación</a></div></section>
     </main>
     <footer class="footer">
       <div class="shell">
@@ -93,5 +195,18 @@
       </div>
     </footer>
     <script src="assets/app.js"></script>
+    <script>
+      const filters = document.querySelectorAll('[data-show]');
+      filters.forEach(button => button.addEventListener('click', () => {
+        filters.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+        const choice = button.dataset.show;
+        document.querySelectorAll('[data-status]').forEach(row => {
+          row.hidden = choice !== 'all' && row.dataset.status !== choice;
+        });
+      }));
+      document.querySelector('#differences').addEventListener('change', event => {
+        document.querySelectorAll('.matrix .shared').forEach(row => row.hidden = event.target.checked);
+      });
+    </script>
   </body>
 </html>
