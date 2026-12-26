@@ -111,16 +111,22 @@
     }
 
     .demo-home {
-        font-size: clamp(14px, 2vw, 18px);
-        letter-spacing: .1em;
-        padding: 9px 0;
-        margin: -9px 0;
-        white-space: nowrap;
+        flex: none;
+        position: relative;
+        overflow: hidden;
+        width: 145px;
+        height: 77px;
     }
 
-    .demo-home:hover, .demo-home:focus-visible {
-        text-decoration: underline;
-        text-underline-offset: 3px;
+    .demo-home img {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        mix-blend-mode: lighten;
+    }
+
+    .demo-home:focus-visible {
+        outline: 2px solid currentColor;
     }
 
     .demo-bar {
@@ -133,7 +139,7 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: 17px clamp(20px, 4vw, 60px);
+        padding: 5px clamp(20px, 4vw, 60px);
         gap:10px
     }
 
@@ -1002,9 +1008,14 @@
             scroll-padding-top:65px
         }
 
+        .demo-home {
+            width: 125px;
+            height: 65px;
+        }
+
         .demo-bar {
             font-size: 9px;
-            padding: 14px 16px;
+            padding: 3px 16px;
             text-align: right;
             letter-spacing:.07em
         }
@@ -1222,7 +1233,7 @@
 </head>
 <body>
     <div class="demo-bar">
-        <a class="demo-home" href="../" aria-label="Nolié Studio, volver al inicio">Nolié Studio</a>
+        <a class="demo-home" href="../" aria-label="Nolié Studio, volver al inicio"><img src="../assets/logo.png" alt="Nolié Studio"></a>
         <span>The Classic Collection · Demo</span>
     </div>
     <header class="nav">
