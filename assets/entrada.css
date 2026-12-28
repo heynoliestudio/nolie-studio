@@ -1,0 +1,33 @@
+.cinema{color:#fff2da;background:#26040c}
+.cinema.active{height:320svh}
+.stage-film{position:sticky;top:0;height:100svh;min-height:450px;overflow:hidden;isolation:isolate;display:grid;place-items:center}
+.cinema .frame,.cinema canvas,.cinema .frame img,.stage-film:after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cinema .frame{z-index:-3;background:#20040b}
+.cinema .frame:after{border:0;inset:0;background:linear-gradient(180deg,#10030766,#1c090d77 50%,#12030799)}
+.cinema .frame img{object-fit:cover;transform:scale(var(--scale,1.08));object-position:58% center}
+.cinema .design{opacity:0}
+.cinema canvas{z-index:-2}
+.stage-film:after{content:'';z-index:-1;background:radial-gradient(ellipse at center,#1f020827 0%,transparent 55%,#10000555)}
+.titles{width:100%;display:grid;text-align:center;place-items:center;transform:translateY(calc(-1 * var(--offset,44px)));text-shadow:0 3px 28px #1c00054d}
+.titles>div{grid-area:1/1;max-width:100%}
+.titles p,.chapter a,.discover,.intro-links{font:500 clamp(11px,1vw,15px) Jost;letter-spacing:.2em;text-transform:uppercase}
+.titles h1,.titles h2{color:inherit;font:normal min(9.8vw,15svh)/.98 Cormorant;letter-spacing:-.055em;margin:.31em 0 .4em}
+.titles em{display:block;line-height:1.13}
+.intro-links{display:flex;justify-content:center;align-items:center;gap:1.7em;letter-spacing:.13em}
+.intro-links i{font-style:normal;color:#e8c99a}
+.titles a{display:inline-block;padding:10px 0;border-bottom:1px solid #fff4}
+.titles a:hover{border-color:currentColor}
+.chapter{opacity:0;pointer-events:none;visibility:hidden}
+.discover{position:absolute;bottom:var(--bottom,88px);display:grid;justify-items:center;gap:13px;font-size:11px;padding:12px 20px 0}
+.discover span{height:clamp(28px,6svh,68px);width:1px;background:#fff5;overflow:hidden}
+.discover span:after{display:block;content:'';height:100%;background:#fff}
+@keyframes thread{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
+@keyframes develop{from{opacity:0;filter:blur(8px);transform:scale(1.09) translateY(12px)}}
+@media(prefers-reduced-motion:no-preference){
+ .opening h1{animation:develop 1.65s cubic-bezier(.15,.55,.18,1) both}
+ .opening h1 em{animation:develop 1.6s .35s both}
+ .opening p,.intro-links{animation:develop 1s .55s both}
+ .discover span:after{animation:thread 2.2s ease-in-out infinite}
+}
+@media(max-width:850px){.titles h1,.titles h2{font-size:min(12.7vw,15svh)}.titles{--offset:36px}.discover{--bottom:72px}.intro-links{gap:10px;font-size:10px;letter-spacing:.08em}.cinema .wedding{object-position:70% center!important}}
+@media(max-height:560px){.stage-film{min-height:360px}.discover{display:none}.titles h1,.titles h2{font-size:12svh}}

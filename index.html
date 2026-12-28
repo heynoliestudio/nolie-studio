@@ -9,14 +9,14 @@
     <meta name="description" content="Estudio creativo de invitaciones digitales para casamientos y sitios web a medida. Descubrí colecciones desde $75.000 ARS y diseños personalizados.">
     <link rel="icon" type="image/png" href="assets/favicon.png">
     <link rel="stylesheet" href="assets/style.css">
-  <link rel="stylesheet" href="assets/inicio.css"><style>@media(hover:hover) and (prefers-reduced-motion:no-preference){.service-picture.web svg{transition:transform .65s}.service-card:hover .web svg{transform:scale(1.05)}}</style></head>
+  <link rel="stylesheet" href="assets/inicio.css"><style>@media(hover:hover) and (prefers-reduced-motion:no-preference){.service-picture.web svg{transition:transform .65s}.service-card:hover .web svg{transform:scale(1.05)}}</style><link rel="stylesheet" href="assets/entrada.css"><link rel="stylesheet" href="assets/idioma.css"><script defer src="assets/idioma.js"></script></head>
   <body>
 
     <a class="skip" href="#main">Saltar al contenido</a>
     <header class="header">
       <div class="shell nav">
         <a class="brand" href="index.html" aria-label="Nolié Studio, inicio"><img src="assets/logo.png" alt="Nolié Studio"></a>
-        <button class="menu" aria-label="Menú" aria-expanded="false">☰</button>
+        <div class="langs"><button lang="es" aria-label="Español">ES</button><button lang="en" aria-label="English">EN</button></div><button class="menu" aria-label="Menú" aria-expanded="false">☰</button>
         <nav class="navlinks" aria-label="Navegación principal">
           <a href="index.html" aria-current="page">Inicio</a>
           <a href="invitaciones.html">Invitaciones</a>
@@ -27,25 +27,20 @@
       </div>
     </header>
     <main id="main">
-      <section class="shell hero">
-        <div class="hero-copy">
-          <p class="eyebrow">Estudio creativo digital</p>
-          <h1><span>Diseño digital.</span> <em>Identidad propia.</em></h1>
-          <p>Somos Nolié Studio, un estudio independiente especializado en invitaciones digitales y diseño web a medida. Creamos experiencias que reflejan la esencia de cada celebración, marca y proyecto.</p>
-          <div class="actions">
-            <a href="#servicios" class="button solid">Explorar servicios <span class="down">↓</span></a>
-            <a href="#consulta" class="button">Hablemos</a>
-          </div>
-        </div>
-        <div class="hero-photo">
-          <div class="frame"><img fetchpriority="high" src="assets/aj.webp" alt="Portátil sobre una mesa bordó con la invitación de A&J en pantalla"></div>
-          <div class="photo-caption">
-            <span>Diseño, identidad y experiencia.</span>
-            <span>Nolié Studio</span>
-          </div>
-        </div>
-      </section>
-      <section class="section line" id="servicios">
+      <section class="cinema" aria-label="Nolié Studio">
+  <div class="stage-film">
+    <div class="frame"><img class="wedding" src="assets/bodas/29.webp" alt="" fetchpriority="high"><img class="design" src="assets/escenas/21.webp" alt=""></div>
+    <canvas aria-hidden="true"></canvas>
+    <div class="titles">
+      <div class="opening"><p>Estudio creativo digital</p><h1>Diseño digital.<em>Identidad propia.</em></h1>
+      <div class="intro-links"><a href="invitaciones.html">Invitaciones digitales</a><i>✦</i><a href="diseno-web.html">Diseño web</a></div></div>
+      <div class="chapter"><p>01　 /　 Celebraciones</p><h2>Invitaciones <em>digitales.</em></h2><a href="invitaciones.html#colecciones">Ver colecciones ↗</a></div>
+      <div class="chapter"><p>02　 /　 Marcas</p><h2>Diseño <em>web.</em></h2><a href="diseno-web.html">Explorar proyectos ↗</a></div>
+    </div>
+    <a class="discover" href="#servicios">Descubrir<span></span></a>
+  </div>
+</section>
+<section class="section line" id="servicios">
         <div class="shell">
           <div class="section-top">
             <div>
@@ -137,5 +132,5 @@
       </div>
     </footer>
     <script src="assets/app.js"></script>
-  <script src="assets/inicio.js"></script></body>
+  <script src="assets/inicio.js"></script><script src="assets/entrada.js"></script></body>
 </html>

@@ -44,14 +44,14 @@
 .stage:has([aria-pressed=true]) img{object-position:center bottom}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.stage a:hover img{object-position:center bottom}}
 @media(prefers-reduced-motion:reduce){.stage img{transition:none}}
-</style></head>
+</style><link rel="stylesheet" href="assets/idioma.css"><script defer src="assets/idioma.js"></script></head>
   <body>
 
     <a class="skip" href="#main">Saltar al contenido</a>
     <header class="header">
       <div class="shell nav">
         <a class="brand" href="index.html" aria-label="Nolié Studio, inicio"><img src="assets/logo.png" alt="Nolié Studio"></a>
-        <button class="menu" aria-label="Menú" aria-expanded="false">☰</button>
+        <div class="langs"><button lang="es" aria-label="Español">ES</button><button lang="en" aria-label="English">EN</button></div><button class="menu" aria-label="Menú" aria-expanded="false">☰</button>
         <nav class="navlinks" aria-label="Navegación principal">
           <a href="index.html">Inicio</a>
           <a href="invitaciones.html" aria-current="page">Invitaciones</a>
