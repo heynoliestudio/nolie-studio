@@ -401,10 +401,83 @@ function translate(raw,parent){
  if(key.startsWith('Adicionales:'))val=key.replace('Adicionales:','Extras:').replace('Segundo idioma','Second language').replace('Sobre interactivo','Interactive envelope').replace('Ronda adicional','Extra revision');
  return raw.replace(raw.trim(),val||raw.trim()).replace(/(\$\d+)\.(\d{3})/g,'$1,$2');
 }
+const picker=document.createElement('select');
+picker.className='fx';
+picker.innerHTML='<option value="ARS">ARS</option><option value="USD">USD</option><option value="EUR">EUR</option>';
+document.querySelector('.langs').append(picker);
+const note=document.createElement('div');
+note.className='fx-info';note.setAttribute('role','status');
+document.querySelector('.header').after(note);
+const read=k=>{try{return localStorage.getItem('nolie-'+k)}catch{return null}};
+const save=(k,v)=>{try{localStorage.setItem('nolie-'+k,v)}catch{}};
+let unit='ARS',rate=1,request=0,quote,failed=false,loading=false;
+const tr=(a,b)=>en?b:a;
+function formatPrice(s){
+ if(unit==='ARS')return s;
+ return s.replace(/(?:ARS\s+|\$)(\d{1,3}(?:[.,]\d{3})+)(?:\s+ARS)?/g,(_,v)=>{
+  const amount=Number(v.replace(/[.,]/g,''))/rate;
+  return (unit==='USD'?'US$':'€')+amount.toLocaleString(en?'en-US':'es-AR',{minimumFractionDigits:2,maximumFractionDigits:2});
+ }).replace(/\bARS\b/g,unit).replace('pesos argentinos',unit);
+}
+function display(){
+ picker.setAttribute('aria-label',tr('Moneda','Currency'));
+ picker.value=unit;
+ note.hidden=unit==='ARS'&&!failed&&!loading;
+ if(loading)note.textContent=tr('Consultando cotización…','Checking exchange rate…');
+ else if(failed)note.textContent=tr('Cotización no disponible. Mostramos pesos argentinos.','Rate unavailable. Showing Argentine pesos.');
+ else if(unit!=='ARS'){
+ const date=v=>new Date(v).toLocaleDateString(en?'en-GB':'es-AR',{timeZone:'America/Argentina/Buenos_Aires',day:'2-digit',month:'short',year:'numeric'});
+ const num=v=>v.toLocaleString(en?'en-US':'es-AR',{maximumFractionDigits:4});
+ note.textContent=tr('Valores orientativos','Indicative prices')+' · 1 '+unit+' ≈ '+num(rate)+' ARS · '+tr('MEP venta','MEP sell rate')+' (DolarAPI, '+date(quote.mdate)+')'+(unit==='EUR'?' · EUR/USD '+num(quote.eur)+' (Frankfurter, '+date(quote.edate)+')':'');
+ }
+}
+function fresh(v){const age=Date.now()-Date.parse(v);return age>=-3600000&&age<5*86400000}
+function valid(q,code){return q&&Number.isFinite(q.mep)&&q.mep>0&&fresh(q.mdate)&&(code==='USD'||(Number.isFinite(q.eur)&&q.eur>0&&fresh(q.edate)))}
+async function json(endpoint){
+ const res=await fetch(endpoint,{signal:AbortSignal.timeout(8000),referrerPolicy:'no-referrer',credentials:'omit'});
+ if(!res.ok)throw Error();return res.json()
+}
+async function choose(code){
+ if(!['USD','EUR'].includes(code))code='ARS';
+ const id=++request;
+ failed=false;loading=code!=='ARS';
+ if(loading){
+ display();picker.value=code;
+ let q;try{q=JSON.parse(read('rates'))}catch{}
+ if(!valid(q,code)||Date.now()-q.time>3600000||!q.time){
+ try{
+ const [m,e]=await Promise.all([json('https://dolarapi.com/v1/dolares/bolsa'),code==='EUR'?json('https://api.frankfurter.dev/v1/latest?base=EUR&symbols=USD'):null]);
+ if(m.casa!=='bolsa'||m.moneda!=='USD'||(e&&e.base!=='EUR'))throw Error();
+ const next={mep:m.venta,mdate:m.fechaActualizacion,eur:e?.rates?.USD,edate:e?.date+'T12:00:00Z',time:Date.now()};
+ if(!valid(next,code))throw Error();
+ q=next;save('rates',JSON.stringify(q))
+ }catch{if(!valid(q,code)||!q.time||Date.now()-q.time>86400000)q=null}
+ }
+ if(id!==request)return;
+ if(q){quote=q;rate=q.mep*(code==='EUR'?q.eur:1)}
+ else{failed=true;code='ARS'}
+ }
+ loading=false;unit=code;
+ if(!failed)save('currency',unit);
+ apply();
+}
+picker.onchange=()=>choose(picker.value);
+document.addEventListener('formdata',e=>{
+ if(unit!=='ARS'&&e.target.id==='contactForm'){
+ e.formData.set('currency',unit);
+ e.formData.set('exchange_rate_ars',String(rate));
+ const total=document.querySelector('#selection-total');
+ if(total?.textContent&&e.formData.get('estimate'))e.formData.set('display_estimate',total.textContent)
+ }
+});
+function refresh(){if(!document.hidden&&!loading&&read('currency')!=='ARS')choose(read('currency'))}
+document.addEventListener('visibilitychange',refresh);
+setInterval(refresh,3600000);
+
 function track(node){
- if(!node.parentElement||node.parentElement.closest('script,style,.langs,textarea')||!node.textContent.trim())return;
+ if(!node.parentElement||node.parentElement.closest('script,style,.langs,textarea,.fx-info')||!node.textContent.trim())return;
  const es=node.textContent,eng=translate(es,node.parentElement);
- if(es!==eng){original.set(node,[es,eng]);if(en)node.nodeValue=eng}
+ if(es!==eng||/ARS|\$\d/.test(es)){original.set(node,[es,eng]);node.nodeValue=formatPrice(en?eng:es)}
 }
 const walker=document.createTreeWalker(document,NodeFilter.SHOW_TEXT);
 while(walker.nextNode())track(walker.currentNode);
@@ -415,8 +488,9 @@ for(const el of document.querySelectorAll('[alt],[aria-label],[placeholder],meta
 function apply(){
  root.lang=en?'en':'es';
  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.lang===root.lang)));
- for(const [node,pair] of original){if(node.isConnected)node.nodeValue=pair[+en];else original.delete(node)}
- for(const [el,a,es,eng] of attrs)el.setAttribute(a,en?eng:es);
+ for(const [node,pair] of original){if(node.isConnected)node.nodeValue=formatPrice(pair[+en]);else original.delete(node)}
+ for(const [el,a,es,eng] of attrs)el.setAttribute(a,a==="aria-label"?formatPrice(en?eng:es):(en?eng:es));
+ display();
  try{localStorage.setItem('nolieLang',root.lang)}catch{}
  const msg=document.querySelector('textarea[name=message]'),kind=url.searchParams.get('tipo');
  if(msg&&kind&&!msg.dataset.edited){
@@ -426,7 +500,7 @@ function apply(){
  }
 }
 buttons.forEach(b=>b.onclick=()=>{en=b.lang==='en';url.search=location.search;url.hash=location.hash;url.searchParams.set('lang',b.lang);history.replaceState(null,'',url);apply()});
-apply();
+choose(read("currency"));
 new MutationObserver(records=>{
  for(const record of records)for(const child of record.addedNodes)if(child.nodeType===3)track(child)
 }).observe(document.body,{subtree:true,childList:true});

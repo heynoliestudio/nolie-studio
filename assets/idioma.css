@@ -4,3 +4,8 @@
 .navlinks{margin-left:auto}
 @media(max-width:850px){.header .nav{gap:10px}.langs{margin-left:auto;order:0}.navlinks{margin-left:0}}
 @media(max-width:355px){.header .nav{gap:4px}.langs{gap:0;font-size:12px}}
+.header .fx{font:inherit;background:transparent;color:inherit;border:0;border-left:1px solid #fff5;border-radius:0;padding:5px 0 5px 10px;cursor:pointer;width:66px;margin-left:6px;appearance:auto}
+.fx option{background:#38080e;color:#fff4dc}
+.fx-info{background:#f4ecdf;color:#38080e;padding:9px 5%;font:14px/1.5 Jost;text-align:center;border-bottom:1px solid #38080e33}
+@media(min-width:851px) and (max-width:1080px){.header .nav{gap:14px;padding-inline:2vw}.header .navlinks{gap:14px}.header .navlinks .button{padding-inline:13px}}
+@media(max-width:450px){.header .nav{padding-inline:10px;gap:3px}.langs{gap:0}.header .fx{padding-left:4px;width:50px;margin-left:2px}.langs button{padding-inline:4px}}
